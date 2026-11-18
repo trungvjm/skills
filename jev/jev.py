@@ -4,17 +4,21 @@ Request JSON: {"state": ..., "questions": {...}}  (model defaults to typesafe/je
 Reads OPENROUTER_API_KEY from the .env (default: ./.env). Never prints the key."""
 import json, os, sys, urllib.request, urllib.error
 
+DEFAULT_ENV = "/Users/trungtranngoc/Library/CloudStorage/GoogleDrive-tranngoctrung.tnt@gmail.com/My Drive/VJST/JEVCLAUDE/.env"
+
 URL = "https://openrouter.ai/api/alpha/decisions"
 MODEL = "typesafe/jev-1.14"
 
 
 def load_key(env_path):
     key = os.environ.get("OPENROUTER_API_KEY")
-    if os.path.exists(env_path):
-        for line in open(env_path, encoding="utf-8"):
+    for path in (env_path, DEFAULT_ENV):
+      if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
             line = line.strip()
             if line.startswith("OPENROUTER_API_KEY="):
                 key = line.split("=", 1)[1].strip().strip('"').strip("'")
+      if key and os.path.exists(path): break
     if not key:
         sys.exit("OPENROUTER_API_KEY not found")
     return key
