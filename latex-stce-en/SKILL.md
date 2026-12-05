@@ -403,7 +403,7 @@ Dòng 2 & giá trị & giá trị \\
 - Bảng một trang dùng `tabularx` với `\textwidth`; bảng dài nhiều trang dùng `xltabular` theo §6.3, không ép vào float một trang. **Số cột theo bảng thực tế**, không chép số cột của ví dụ (`STCE-EN-TAB-001`).
 - Dùng `\toprule`, `\midrule`, `\bottomrule` (booktabs style) — **KHÔNG** dùng `\hline`
 - Hàng đầu tiên dùng `\lll{1}{Cột đầu tiên} & \lll{1}{Cột 2} & \lll{1}{Cột 3} \\\midrule`
-- Macro trong `stce_package` không phân theo ngôn ngữ: `\lll{n}{text}` gộp n cột, căn giữa và makecell; `\rrr{n}{pos}{text}` gộp n hàng, makecell theo pos; `\p{text}` là phantom. Không tự dùng macro chưa được template định nghĩa (`STCE-EN-TAB-002–003`). Khi dùng \rrr{n}{pos}{text} gộp hàng mà giữa các hàng có \cmidrule, mỗi đường \cmidrule cộng thêm 0.5 vào n để chữ nằm giữa (gộp 2 hàng có 1 cmidrule thì \rrr{2.5}; gộp 3 hàng có 2 cmidrule thì \rrr{4}).
+- Macro trong `stce_package` không phân theo ngôn ngữ: `\lll{n}{text}` gộp n cột, căn giữa và makecell; `\rrr{n}{pos}{text}` gộp n hàng, makecell theo pos; `\p{text}` là phantom. Không tự dùng macro chưa được template định nghĩa (`STCE-EN-TAB-002–003`). Khi dùng \rrr{n}{pos}{text} gộp hàng mà giữa các hàng có \cmidrule, mỗi đường \cmidrule cộng thêm 0.5 vào n để chữ nằm giữa (gộp 2 hàng có 1 cmidrule thì \rrr{2.5}; gộp 3 hàng có 2 cmidrule thì \rrr{4}). Trong nội dung bảng (sau \midrule, không có \cmidrule), \rrr mặc định n = 1; quy tắc cộng 0.5 chỉ áp dụng cho phần header có \cmidrule.
 - Label: `t1`, `t2`, ...
 - Tham chiếu: `Table~\ref{tN}`
 - Với bảng một trang, `\caption` đặt **TRƯỚC** `tabularx`; bảng nhiều trang đặt caption theo môi trường tương ứng.
