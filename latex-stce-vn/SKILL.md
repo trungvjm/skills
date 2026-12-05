@@ -519,7 +519,7 @@ Dòng 3 & giá trị & giá trị \\
 | Lệnh | Vai trò |
 |---|---|
 | `\lll{n}{text}` | Gộp ngang n cột, căn giữa, cho phép xuống dòng trong ô; thường dùng header với n = 1. |
-| `\rrr{n}{c}{text}` | Gộp dọc n hàng, căn nội dung giữa theo định nghĩa multirow/makecell của mẫu. |
+| `\rrr{n}{c}{text}` | Gộp dọc n hàng, căn nội dung giữa theo định nghĩa multirow/makecell của mẫu. Có `\cmidrule` giữa các hàng thì mỗi đường cộng thêm 0.5 vào n (2 hàng + 1 cmidrule → `\rrr{2.5}`; 3 hàng + 2 cmidrule → `\rrr{4}`). |
 | `\p{text}` | Giữ khoảng trống có kích thước của text nhưng không in text (phantom). |
 | `\toprule`, `\midrule`, `\bottomrule` | Đường kẻ trên/giữa/dưới theo booktabs. |
 | `\ML` | Không mặc định có sẵn; chỉ dùng khi template thực sự định nghĩa và đã kiểm tra đúng chức năng. |

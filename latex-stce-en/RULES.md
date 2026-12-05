@@ -168,7 +168,7 @@ Mỗi dòng định nghĩa một mã duy nhất theo dạng `STCE-EN-<NHÓM>-<S�
 |---|---|---|---|---|
 | STCE-EN-TAB-001 | MUST | Bảng một trang dùng tabularx với textwidth; bảng nhiều trang dùng xltabular trực tiếp, không ép vào float một trang. Số cột theo bảng thực tế, không chép cố định từ ví dụ. | §6.1–6.2; DEC; GH §6.3; EN-C14 | SRC, DIFF, PDF |
 | STCE-EN-TAB-002 | MUST | Dùng top/mid/bottomrule theo booktabs; không hline; không tự thêm macro chưa được template định nghĩa. | §6.2; DEC | SRC, BUILD |
-| STCE-EN-TAB-003 | MUST | Header dùng lll theo mẫu; rrr gộp hàng, p là phantom, không phân loại macro theo Việt/Anh. | §6.2; DEC/stce_package.tex:51–53 | SRC |
+| STCE-EN-TAB-003 | MUST | Header dùng lll theo mẫu; rrr gộp hàng, p là phantom, không phân loại macro theo Việt/Anh. Khi dùng \rrr{n}{pos}{text} gộp hàng mà giữa các hàng có \cmidrule, mỗi đường \cmidrule cộng thêm 0.5 vào n để chữ nằm giữa (gộp 2 hàng có 1 cmidrule thì \rrr{2.5}; gộp 3 hàng có 2 cmidrule thì \rrr{4}). | §6.2; DEC/stce_package.tex:51–53 | SRC |
 | STCE-EN-TAB-004 | MUST | Label t1,t2,...; tham chiếu bằng Table + ref có khoảng cách không ngắt dòng. | §6.2 | SRC, PDF |
 | STCE-EN-TAB-005 | MUST | Bảng một trang có caption trước tabularx, float dùng [ht!]; caption/placement bảng nhiều trang theo môi trường tương ứng. | §6.2; DEC; EN-C14–15 | SRC, PDF |
 | STCE-EN-TAB-006 | MAY | Điều chỉnh tabcolsep để dàn cột. | §6.2 | PDF |
