@@ -482,6 +482,7 @@ Khi cần 2 hình **cùng hàng** nhưng **mỗi hình** có caption và label r
 - Placement: mặc định `[ht!]`; dùng `[H]` (package `float`) khi cần để hình không cắt ngang đoạn văn (`STCE-VN-FIG-005`, `STCE-VN-FIG-015`)
 - **Hình không được cắt ngang đoạn văn** (`STCE-VN-FIG-015`): trên PDF, hình chỉ nằm giữa hai đoạn văn trọn vẹn hoặc sau heading. Nếu `[ht!]` đẩy hình lên đầu/cuối trang làm một đoạn bị chia đôi, đặt figure giữa hai đoạn và dùng `[H]` (thêm `\usepackage{float}` vào preamble), sau đó xem PDF để tránh khoảng trống lớn cuối trang.
 - **Vị trí hình** (`STCE-VN-FIG-016`): được dời hình để tránh cắt đoạn, lấp khoảng trống hoặc giảm số trang, nhưng hình phải nằm trong mục/tiểu mục có trích dẫn hình đó.
+- **Ít dòng trống nhất có thể** (`STCE-VN-FIG-017`): xem PDF từng trang; cuối trang còn trống vì hình/bảng không vừa thì dời hình/bảng xuống sau một vài đoạn trong cùng mục, chuyển bảng sang bảng dài hoặc thu nhỏ hình vừa phải, không để tăng số trang.
 - Width phổ biến: `.7\textwidth` (đơn), `0.38\textwidth` height (đôi)
 - **LUÔN** giữ dòng `%\qquad` comment sẵn trong subfigure để có thể bỏ comment khi cần thay `\hfill`
 - **STCE-VN-FIG-013 / C03 đã chốt:** bỏ dấu chấm kết thúc caption hình và subcaption; giữ nguyên nội dung còn lại.
@@ -533,6 +534,7 @@ Dòng 3 & giá trị & giá trị \\
 - Với bảng một trang, hàng dữ liệu cuối kết thúc bằng `\\`; dòng kế tiếp viết `\bottomrule\end{tabularx}`, không thêm hàng trắng. Bảng dài dùng footer ở §6.4.
 - Float bảng một trang dùng `[ht!]`; `xltabular` không bọc float.
 - **Vị trí bảng** (`STCE-VN-TAB-024`): bảng (kể cả `xltabular`) phải nằm trong mục/tiểu mục có trích dẫn bảng đó; được dời trong phạm vi mục, không đưa sang mục khác.
+- **Chuyển sang bảng dài khi cần ngắt** (`STCE-VN-TAB-025`): bảng không vừa phần còn lại của trang làm cuối trang trống nhiều thì chuyển sang `xltabular` để ngắt bảng qua trang, lặp header ở trang sau; ghi chú dưới bảng đặt ngay sau `xltabular`.
 - **KHÔNG** thêm space/padding thừa để căn cột. Giữ code bảng **compact**, dễ đọc
 - Khi cần căn số theo dấu thập phân, dùng cột `S`; có thể khai báo `S[table-format=M.N]`. Header bọc trong `{...}` hoặc `\multicolumn{1}{c}{...}`; ô không phải số như `-` phải viết `{-}` (`STCE-VN-TAB-011/015/016`). `M.N` là cú pháp cấu hình, không phải số thập phân trong nội dung; dữ liệu tiếng Việt vẫn theo quy tắc dấu phẩy.
 - **LUÔN** giữ các dòng comment sẵn (`%\tabcolsep`, `%\fontsize`, `%\renewcommand*\arraystretch`, `%\vspace`) trong mỗi table — để có thể bỏ comment khi cần tùy chỉnh
@@ -639,7 +641,7 @@ Chỉ báo hoàn tất khi đã kiểm tra và ghi nhận kết quả cho toàn 
 - [ ] **Cách viết tác giả** (`STCE-VN-TXT-001`): thay thống nhất `và cộng sự`/`cùng cộng sự` bằng `và cs.` trong nội dung.
 - [ ] **Khoảng cách quanh phương trình** (`STCE-VN-EQ-005`–`006`): không có dòng trống ngay trước phương trình; sau phương trình có đúng một dòng trống nếu đoạn tiếp theo bắt đầu bằng chữ hoa, và không có dòng trống nếu đoạn tiếp theo bắt đầu bằng chữ thường.
 - [ ] **Nhiều biểu thức trong một phương trình**: các biểu thức cùng dòng được ngăn cách bằng `;\quad`, không dùng dấu phẩy thay thế khi không phải dấu phân cách nội bộ của vector/bảng trường hợp.
-- [ ] **Figures/tables** (`STCE-VN-FIG-*`, `STCE-VN-TAB-*`): không hình nào cắt ngang đoạn văn trên PDF; mọi hình/bảng nằm trong mục có trích dẫn nó; mọi hình tồn tại và mở được; subcaption hoa đầu, caption bỏ dấu chấm cuối theo C03; đường dẫn, placement, label/tham chiếu đúng. Bảng dùng số cột thực tế, booktabs và ô S hợp lệ; bảng nhiều trang dùng xltabular với header lặp và footer đúng trang.
+- [ ] **Figures/tables** (`STCE-VN-FIG-*`, `STCE-VN-TAB-*`): không hình nào cắt ngang đoạn văn trên PDF; cuối trang không còn khoảng trống lớn (dời hình/bảng trong mục hoặc chuyển bảng dài); mọi hình/bảng nằm trong mục có trích dẫn nó; mọi hình tồn tại và mở được; subcaption hoa đầu, caption bỏ dấu chấm cuối theo C03; đường dẫn, placement, label/tham chiếu đúng. Bảng dùng số cột thực tế, booktabs và ô S hợp lệ; bảng nhiều trang dùng xltabular với header lặp và footer đúng trang.
 - [ ] **Citations/references**: mọi citation có key trong `.bib`, mọi label được tham chiếu đúng; không còn cảnh báo undefined sau khi biên dịch lại.
 - [ ] **Biên dịch**: chạy chu trình LaTeX/BibTeX phù hợp, sau đó chạy LaTeX đủ số lần để ổn định cross-reference; PDF được tạo thành công.
 - [ ] **Kiểm tra chéo AGY**: nếu AGY khả dụng hoặc được yêu cầu, chạy kiểm tra chéo sau cùng và đối chiếu các cảnh báo về nội dung, citation, hình, bảng, phương trình và bố cục với file đã chuẩn hóa.

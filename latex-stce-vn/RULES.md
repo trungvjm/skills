@@ -168,6 +168,7 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | STCE-VN-FIG-014 | MUST | Mọi tệp hình phải tồn tại, mở/giải mã được và xuất hiện đúng trên PDF. | §9.1 | SRC, PDF |
 | STCE-VN-FIG-015 | MUST | Hình không được cắt ngang bất kỳ đoạn văn nào: trên PDF, hình chỉ nằm giữa hai đoạn văn trọn vẹn (hoặc sau heading), không chen vào giữa một đoạn kể cả khi đoạn đó vắt qua trang. Nếu float `[ht!]` rơi vào đầu/cuối trang làm đoạn văn bị chia, đặt figure giữa hai đoạn và dùng `[H]` (nạp `\usepackage{float}`), rồi kiểm tra lại khoảng trống cuối trang. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
 | STCE-VN-FIG-016 | MUST | Được đổi vị trí hình (để tránh cắt đoạn, giảm khoảng trống hoặc giảm số trang) nhưng hình phải nằm trong mục/tiểu mục có trích dẫn hình đó (thường là chỗ trích dẫn đầu tiên); không đưa hình sang mục khác. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
+| STCE-VN-FIG-017 | MUST | Giảm khoảng trống tối đa: sau khi dàn trang phải xem PDF từng trang; nếu cuối trang còn trống vì hình/bảng không vừa, dời hình/bảng xuống sau một hoặc vài đoạn văn trong cùng mục (theo FIG-016, TAB-024), đổi bảng sang bảng dài (TAB-025) hoặc thu nhỏ hình vừa phải, sao cho cuối trang không còn khoảng trống lớn và không tăng số trang. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | PDF |
 
 ## TAB — Bảng
 
@@ -197,6 +198,7 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | STCE-VN-TAB-022 | MUST | Footer trang cuối dùng bottomrule trước endlastfoot. | GH §6.4 | SRC, PDF |
 | STCE-VN-TAB-023 | SHOULD | Ưu tiên X co giãn hoặc *N{>{centering arraybackslash}X}, tổng rộng theo textwidth; số cột theo dữ liệu thực tế. | GH §6.4; C16 | SRC, PDF |
 | STCE-VN-TAB-024 | MUST | Bảng (kể cả xltabular) phải nằm trong mục/tiểu mục có trích dẫn bảng đó; được đổi vị trí trong phạm vi mục đó nhưng không đưa sang mục khác. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
+| STCE-VN-TAB-025 | MUST | Bảng một trang không vừa phần còn lại của trang, làm cuối trang trống nhiều, thì chuyển sang bảng dài xltabular (TAB-017–023) để bảng ngắt qua trang tại chỗ phù hợp, lặp header ở trang sau; ghi chú dưới bảng đặt ngay sau xltabular. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | SRC, PDF |
 
 ## REF — Trích dẫn và bibliography
 
@@ -252,7 +254,7 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | Cách viết tác giả | TXT-001; FRONT-009–014 |
 | Khoảng cách quanh phương trình | EQ-005–007 |
 | Nhiều biểu thức trong một phương trình | EQ-003 |
-| Figures/tables | FIG-001–016; TAB-001–024 |
+| Figures/tables | FIG-001–017; TAB-001–025 |
 | Citations/references | REF-001–009; TPL-009 |
 | Biên dịch | QA-004–005 |
 | Kiểm tra chéo AGY | QA-006 |
