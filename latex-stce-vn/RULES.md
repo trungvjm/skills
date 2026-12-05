@@ -156,7 +156,7 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | STCE-VN-FIG-002 | MUST | Label hình theo `f1`, `f2`, ... | §5.5 | SRC |
 | STCE-VN-FIG-003 | MUST | Tham chiếu hình bằng `Hình~\ref{fN}`, không dùng Fig. trong phần tiếng Việt. | §5.5; §8 | SRC, PDF |
 | STCE-VN-FIG-004 | MUST | Tham chiếu panel có ngoặc: `Hình~\ref{fN}(a)`, không viết hậu tố a trần. | §5.5 | SRC |
-| STCE-VN-FIG-005 | MUST | Float hình dùng placement `[ht!]`. | §5.5 | SRC |
+| STCE-VN-FIG-005 | MUST | Float hình dùng placement `[ht!]`; khi `[ht!]` làm hình cắt ngang đoạn văn thì dùng `[H]` (package float) theo FIG-015. | §5.5 | SRC |
 | STCE-VN-FIG-006 | SHOULD | Hình đơn dùng figure và căn giữa; kích thước tham khảo `.7\textwidth`. | §5.1; §5.5 | SRC, PDF |
 | STCE-VN-FIG-007 | SHOULD | Với subfigure cần đồng đều chiều cao, ưu tiên tham số height; kích thước tham khảo `0.38\textwidth`. | §5.2; §5.5 | PDF |
 | STCE-VN-FIG-008 | SHOULD | Dùng hfill giữa các panel để căn hai bên; có thể dùng qquad khi cần khoảng cách cố định. | §5.2 | SRC, PDF |
@@ -166,6 +166,8 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | STCE-VN-FIG-012 | MUST | Viết hoa chữ cái đầu nội dung mỗi subcaption; không đổi nhãn panel (a), (b) thành (A), (B), không Title Case toàn bộ câu. | Người dùng xác nhận trong phiên; thiếu trong bản cũ | SRC, DIFF, PDF |
 | STCE-VN-FIG-013 | MUST | Bỏ dấu chấm kết thúc caption hình và subcaption, giữ nguyên nội dung còn lại; đây là ngoại lệ biên tập được phép. | §5.5; C03 người dùng đã chốt | SRC, DIFF, PDF |
 | STCE-VN-FIG-014 | MUST | Mọi tệp hình phải tồn tại, mở/giải mã được và xuất hiện đúng trên PDF. | §9.1 | SRC, PDF |
+| STCE-VN-FIG-015 | MUST | Hình không được cắt ngang bất kỳ đoạn văn nào: trên PDF, hình chỉ nằm giữa hai đoạn văn trọn vẹn (hoặc sau heading), không chen vào giữa một đoạn kể cả khi đoạn đó vắt qua trang. Nếu float `[ht!]` rơi vào đầu/cuối trang làm đoạn văn bị chia, đặt figure giữa hai đoạn và dùng `[H]` (nạp `\usepackage{float}`), rồi kiểm tra lại khoảng trống cuối trang. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
+| STCE-VN-FIG-016 | MUST | Được đổi vị trí hình (để tránh cắt đoạn, giảm khoảng trống hoặc giảm số trang) nhưng hình phải nằm trong mục/tiểu mục có trích dẫn hình đó (thường là chỗ trích dẫn đầu tiên); không đưa hình sang mục khác. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
 
 ## TAB — Bảng
 
@@ -194,6 +196,7 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | STCE-VN-TAB-021 | MUST | Footer các trang chưa cuối dùng midrule trước endfoot. | GH §6.4 | SRC, PDF |
 | STCE-VN-TAB-022 | MUST | Footer trang cuối dùng bottomrule trước endlastfoot. | GH §6.4 | SRC, PDF |
 | STCE-VN-TAB-023 | SHOULD | Ưu tiên X co giãn hoặc *N{>{centering arraybackslash}X}, tổng rộng theo textwidth; số cột theo dữ liệu thực tế. | GH §6.4; C16 | SRC, PDF |
+| STCE-VN-TAB-024 | MUST | Bảng (kể cả xltabular) phải nằm trong mục/tiểu mục có trích dẫn bảng đó; được đổi vị trí trong phạm vi mục đó nhưng không đưa sang mục khác. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
 
 ## REF — Trích dẫn và bibliography
 
@@ -249,7 +252,7 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | Cách viết tác giả | TXT-001; FRONT-009–014 |
 | Khoảng cách quanh phương trình | EQ-005–007 |
 | Nhiều biểu thức trong một phương trình | EQ-003 |
-| Figures/tables | FIG-001–014; TAB-001–023 |
+| Figures/tables | FIG-001–016; TAB-001–024 |
 | Citations/references | REF-001–009; TPL-009 |
 | Biên dịch | QA-004–005 |
 | Kiểm tra chéo AGY | QA-006 |

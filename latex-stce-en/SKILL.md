@@ -370,6 +370,8 @@ Khi cần 2 hình **cùng hàng** nhưng **mỗi hình** có caption và label r
 - Tham chiếu: `Fig.~\ref{fN}`
 - **Tham chiếu subfigure**: dùng ngoặc `()`, ví dụ `Fig.~\ref{fN}(a)`, `Fig.~\ref{fN}(b)` — KHÔNG viết `Fig.~\ref{fN}a`
 - Figure thông thường dùng `[ht!]`; `wrapfigure` theo cú pháp riêng của môi trường, như ví dụ §5.4.
+- **Hình không được cắt ngang đoạn văn** (`STCE-EN-FIG-013`): trên PDF, hình chỉ nằm giữa hai đoạn văn trọn vẹn hoặc sau heading. Nếu `[ht!]` đẩy hình lên đầu/cuối trang làm một đoạn bị chia đôi, đặt figure giữa hai đoạn và dùng `[H]` (thêm `\usepackage{float}` vào preamble), sau đó xem PDF để tránh khoảng trống lớn cuối trang.
+- **Vị trí hình** (`STCE-EN-FIG-014`): được dời hình để tránh cắt đoạn, lấp khoảng trống hoặc giảm số trang, nhưng hình phải nằm trong mục/tiểu mục có trích dẫn hình đó.
 - Width phổ biến: `0.65\textwidth` (đơn), `0.47\textwidth` (đôi)
 - **Caption KHÔNG kết thúc bằng dấu `.`**
 - Subcaption viết hoa **chữ đầu nội dung**, không Title Case toàn câu; nhãn `(a)`, `(b)` vẫn thường. Subcaption cũng bỏ dấu chấm cuối (`STCE-EN-FIG-010–011`).
@@ -405,6 +407,7 @@ Dòng 2 & giá trị & giá trị \\
 - `\tabcolsep` tùy chỉnh khoảng cách cột
 - Với bảng một trang, hàng cuối kết thúc đúng **một** `\\`, sau đó `\bottomrule` ở dòng kế tiếp; không bỏ kết thúc hàng và không thêm hàng trắng (`STCE-EN-TAB-007`). Bảng dài dùng footer ở §6.3.
 - Float bảng một trang dùng `[ht!]`; môi trường bảng nhiều trang theo cú pháp riêng.
+- **Vị trí bảng** (`STCE-EN-TAB-020`): bảng (kể cả `xltabular`) phải nằm trong mục/tiểu mục có trích dẫn bảng đó; được dời trong phạm vi mục, không đưa sang mục khác.
 - **KHÔNG** thêm space/padding thừa để căn cột (ví dụ `SS & 5 & Present & 3.1654` — viết liền, KHÔNG thêm khoảng trắng dài giữa các `&` để canh hàng). Giữ code bảng **compact**, dễ đọc
 - Khi cần căn cột số theo dấu chấm thập phân, dùng `S`; có thể khai báo `S[table-format=M.N]` với M/N là số chữ số phần nguyên/thập phân. Header bọc trong `{...}` hoặc `\multicolumn{1}{c}{...}`; ô không phải số như `-` phải viết `{-}` (`STCE-EN-TAB-009/011/012`). Cột `S` không buộc đơn vị chuyển sang `siunitx`; số cột vẫn theo bảng thực tế.
 - **Caption KHÔNG kết thúc bằng dấu `.`**
@@ -495,7 +498,7 @@ Do not report the file as complete until every applicable rule in RULES.md has r
 - [ ] **Author wording**: use `et al.` consistently where the English template requires it; do not leave mixed author-collaboration wording.
 - [ ] **Equation spacing**: no blank line immediately precedes a display equation; add exactly one blank line after an equation when the following paragraph starts with an uppercase letter, and no blank line when it starts with lowercase text.
 - [ ] **Multiple expressions in one equation**: separate same-line expressions with `;\quad`; do not replace it with a comma unless the comma is an internal separator for a vector or cases environment.
-- [ ] **Figures/tables** (`STCE-EN-FIG-001–012`, `STCE-EN-TAB-001–019`): every image exists, opens and renders; references resolve; subcaptions start uppercase but panel letters stay lowercase; captions have no final period. Tables use actual column counts, valid S cells and booktabs; multipage tables use xltabular with the required repeated header and page-specific footers.
+- [ ] **Figures/tables** (`STCE-EN-FIG-001–014`, `STCE-EN-TAB-001–020`): no figure splits a paragraph on the PDF; every figure/table sits inside the section that cites it; every image exists, opens and renders; references resolve; subcaptions start uppercase but panel letters stay lowercase; captions have no final period. Tables use actual column counts, valid S cells and booktabs; multipage tables use xltabular with the required repeated header and page-specific footers.
 - [ ] **Citations/references**: every citation key exists in `.bib`, every label resolves, and no undefined citation/reference remains after recompilation.
 - [ ] **Compilation**: run the appropriate LaTeX/BibTeX cycle, then rerun LaTeX enough times to stabilize cross-references; confirm that the PDF is generated.
 - [ ] **AGY cross-check**: if AGY is available or requested, run it after normalization and reconcile warnings about content, citations, figures, tables, equations, and layout with the normalized file.
