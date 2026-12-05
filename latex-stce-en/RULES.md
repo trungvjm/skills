@@ -186,7 +186,8 @@ Mỗi dòng định nghĩa một mã duy nhất theo dạng `STCE-EN-<NHÓM>-<S�
 | STCE-EN-TAB-018 | MUST | Footer trang cuối dùng bottomrule trước endlastfoot. | GH §6.3 | SRC, PDF |
 | STCE-EN-TAB-019 | SHOULD | Ưu tiên cột X co giãn hoặc *N{>{centering arraybackslash}X} để tổng rộng theo textwidth; N theo bảng thực tế. | GH §6.3; xác nhận số cột chung | SRC, PDF |
 | STCE-EN-TAB-020 | MUST | Bảng (kể cả xltabular) phải nằm trong mục/tiểu mục có trích dẫn bảng đó; được đổi vị trí trong phạm vi mục đó nhưng không đưa sang mục khác. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
-| STCE-EN-TAB-021 | MUST | Bảng một trang không vừa phần còn lại của trang, làm cuối trang trống nhiều, thì chuyển sang bảng dài xltabular (TAB-013–019) để bảng ngắt qua trang tại chỗ phù hợp, lặp header ở trang sau; ghi chú dưới bảng đặt ngay sau xltabular. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | SRC, PDF |
+| STCE-EN-TAB-021 | MUST | Bảng một trang không vừa phần còn lại của trang, làm cuối trang trống nhiều, thì chuyển sang bảng dài xltabular (TAB-013–019) để bảng ngắt qua trang tại chỗ phù hợp, lặp header ở trang sau; ghi chú dưới bảng theo TAB-022. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | SRC, PDF |
+| STCE-EN-TAB-022 | MUST | Ghi chú dưới bảng (Note, chú thích a/b, nguồn) mọi bảng phải cùng hình thức: sát ngay dưới bottomrule, căn sát lề trái (không thụt đầu dòng, dùng \noindent), cùng cỡ chữ với bảng (fontsize 9/11). Bảng một trang: sau tabularx viết \vspace*{1mm}\fontsize{9}{11} \selectfont rồi \noindent Note:... trong môi trường table. Bảng dài xltabular: đặt ghi chú trong endlastfoot, sau bottomrule, bằng \multicolumn{N}{@{}p{\textwidth}@{}}{Note:...} (N = số cột), không viết ghi chú như đoạn văn sau xltabular. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | SRC, PDF |
 
 ## REF — Citations và bibliography
 
@@ -239,7 +240,7 @@ Mỗi dòng định nghĩa một mã duy nhất theo dạng `STCE-EN-<NHÓM>-<S�
 | Equation environment/labels | EQ-001–003 |
 | Equation comments (tùy chọn) | EQ-010 |
 | Multiple expressions | EQ-006 |
-| Figures/tables | FIG-001–016; TAB-001–021 |
+| Figures/tables | FIG-001–016; TAB-001–022 |
 | Citations/references | REF-001–006 |
 | Compilation | QA-003–004 |
 | AGY cross-check | QA-005 |

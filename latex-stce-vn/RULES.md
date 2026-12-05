@@ -199,7 +199,8 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | STCE-VN-TAB-022 | MUST | Footer trang cuối dùng bottomrule trước endlastfoot. | GH §6.4 | SRC, PDF |
 | STCE-VN-TAB-023 | SHOULD | Ưu tiên X co giãn hoặc *N{>{centering arraybackslash}X}, tổng rộng theo textwidth; số cột theo dữ liệu thực tế. | GH §6.4; C16 | SRC, PDF |
 | STCE-VN-TAB-024 | MUST | Bảng (kể cả xltabular) phải nằm trong mục/tiểu mục có trích dẫn bảng đó; được đổi vị trí trong phạm vi mục đó nhưng không đưa sang mục khác. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
-| STCE-VN-TAB-025 | MUST | Bảng một trang không vừa phần còn lại của trang, làm cuối trang trống nhiều, thì chuyển sang bảng dài xltabular (TAB-017–023) để bảng ngắt qua trang tại chỗ phù hợp, lặp header ở trang sau; ghi chú dưới bảng đặt ngay sau xltabular. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | SRC, PDF |
+| STCE-VN-TAB-025 | MUST | Bảng một trang không vừa phần còn lại của trang, làm cuối trang trống nhiều, thì chuyển sang bảng dài xltabular (TAB-017–023) để bảng ngắt qua trang tại chỗ phù hợp, lặp header ở trang sau; ghi chú dưới bảng theo TAB-026. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | SRC, PDF |
+| STCE-VN-TAB-026 | MUST | Ghi chú dưới bảng (Ghi chú, chú thích a/b, nguồn) mọi bảng phải cùng hình thức: sát ngay dưới bottomrule, căn sát lề trái (không thụt đầu dòng, dùng \noindent), cùng cỡ chữ với bảng (fontsize 9/11). Bảng một trang: sau tabularx viết \vspace*{1mm}\fontsize{9}{11} \selectfont rồi \noindent Ghi chú:... trong môi trường table. Bảng dài xltabular: đặt ghi chú trong endlastfoot, sau bottomrule, bằng \multicolumn{N}{@{}p{\textwidth}@{}}{Ghi chú:...} (N = số cột), không viết ghi chú như đoạn văn sau xltabular. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | SRC, PDF |
 
 ## REF — Trích dẫn và bibliography
 
@@ -256,7 +257,7 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | Cách viết tác giả | TXT-001; FRONT-009–014 |
 | Khoảng cách quanh phương trình | EQ-005–007 |
 | Nhiều biểu thức trong một phương trình | EQ-003 |
-| Figures/tables | FIG-001–018; TAB-001–025 |
+| Figures/tables | FIG-001–018; TAB-001–026 |
 | Citations/references | REF-001–009; TPL-009 |
 | Biên dịch | QA-004–005 |
 | Kiểm tra chéo AGY | QA-006 |
