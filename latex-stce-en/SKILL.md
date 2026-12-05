@@ -373,6 +373,8 @@ Khi cần 2 hình **cùng hàng** nhưng **mỗi hình** có caption và label r
 - **Hình không được cắt ngang đoạn văn** (`STCE-EN-FIG-013`): trên PDF, hình chỉ nằm giữa hai đoạn văn trọn vẹn hoặc sau heading. Nếu `[ht!]` đẩy hình lên đầu/cuối trang làm một đoạn bị chia đôi, đặt figure giữa hai đoạn và dùng `[H]` (thêm `\usepackage{float}` vào preamble), sau đó xem PDF để tránh khoảng trống lớn cuối trang.
 - **Vị trí hình** (`STCE-EN-FIG-014`): được dời hình để tránh cắt đoạn, lấp khoảng trống hoặc giảm số trang, nhưng hình phải nằm trong mục/tiểu mục có trích dẫn hình đó.
 - **Ít dòng trống nhất có thể** (`STCE-EN-FIG-015`): xem PDF từng trang; cuối trang còn trống vì hình/bảng không vừa thì dời hình/bảng xuống sau một vài đoạn trong cùng mục, chuyển bảng sang bảng dài hoặc thu nhỏ hình vừa phải, không để tăng số trang.
+- **Dàn trang linh hoạt** (`STCE-EN-FIG-016`): thử cả đưa hình/bảng lên trước một vài đoạn lẫn dời xuống sau một vài đoạn, hoặc đổi thứ tự hình/bảng trong cùng mục. Sau mỗi lần dời phải build lại và xem lại mọi trang phía sau vì khoảng trống dịch chuyển; lặp tới khi không còn trang trống lớn. Người dùng chỉ định "lên/xuống một đoạn" thì làm đúng trước.
+- **Build trên Google Drive** (`STCE-EN-WORK-006`): nếu pdflatex báo `fclose: Operation timed out` hoặc cite/ref thành "?" bất thường, build trong thư mục tạm có symlink `STCE`, `Bib`, `Figures`, chạy đủ vòng rồi chép PDF về.
 - Width phổ biến: `0.65\textwidth` (đơn), `0.47\textwidth` (đôi)
 - **Caption KHÔNG kết thúc bằng dấu `.`**
 - Subcaption viết hoa **chữ đầu nội dung**, không Title Case toàn câu; nhãn `(a)`, `(b)` vẫn thường. Subcaption cũng bỏ dấu chấm cuối (`STCE-EN-FIG-010–011`).

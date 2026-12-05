@@ -169,6 +169,7 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | STCE-VN-FIG-015 | MUST | Hình không được cắt ngang bất kỳ đoạn văn nào: trên PDF, hình chỉ nằm giữa hai đoạn văn trọn vẹn (hoặc sau heading), không chen vào giữa một đoạn kể cả khi đoạn đó vắt qua trang. Nếu float `[ht!]` rơi vào đầu/cuối trang làm đoạn văn bị chia, đặt figure giữa hai đoạn và dùng `[H]` (nạp `\usepackage{float}`), rồi kiểm tra lại khoảng trống cuối trang. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
 | STCE-VN-FIG-016 | MUST | Được đổi vị trí hình (để tránh cắt đoạn, giảm khoảng trống hoặc giảm số trang) nhưng hình phải nằm trong mục/tiểu mục có trích dẫn hình đó (thường là chỗ trích dẫn đầu tiên); không đưa hình sang mục khác. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
 | STCE-VN-FIG-017 | MUST | Giảm khoảng trống tối đa: sau khi dàn trang phải xem PDF từng trang; nếu cuối trang còn trống vì hình/bảng không vừa, dời hình/bảng xuống sau một hoặc vài đoạn văn trong cùng mục (theo FIG-016, TAB-024), đổi bảng sang bảng dài (TAB-025) hoặc thu nhỏ hình vừa phải, sao cho cuối trang không còn khoảng trống lớn và không tăng số trang. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | PDF |
+| STCE-VN-FIG-018 | MUST | Dàn hình/bảng linh hoạt: thử cả đưa lên (trước một hoặc vài đoạn) lẫn dời xuống (sau một hoặc vài đoạn), và đổi thứ tự hình/bảng với nhau trong cùng mục; không chỉ dời một chiều. Sau mỗi lần dời phải build lại và xem lại mọi trang phía sau, vì khoảng trống thường dịch sang trang khác; lặp tới khi không trang nào còn khoảng trống lớn. Khi người dùng chỉ định "lên/xuống một đoạn" thì làm đúng chỉ định đó trước. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | PDF |
 
 ## TAB — Bảng
 
@@ -239,6 +240,7 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | STCE-VN-WORK-004 | MUST | Với file trên 500 dòng, làm incremental theo khối để kiểm soát sai khác. | Lưu ý cuối §9 | MANUAL |
 | STCE-VN-WORK-005 | MUST | Đọc trực tiếp đầy đủ nội dung để đối chiếu; tìm kiếm chỉ hỗ trợ định vị, không thay việc đọc. Bản cũ cấm grep tuyệt đối và gọi tên tool không tồn tại; xem C12. | Lưu ý cuối §9; C12 | MANUAL |
 | STCE-VN-WORK-006 | MUST | Sửa bằng công cụ chỉnh sửa trực tiếp; không dùng script replace hàng loạt để thay nội dung bản thảo. | Lưu ý cuối §9 | MANUAL |
+| STCE-VN-WORK-007 | MUST | Khi thư mục bài nằm trên Google Drive/ổ đồng bộ mà pdflatex báo "fclose: Operation timed out", hoặc cite/ref đột ngột thành "?" hay số trang tụt bất thường, thì build trong thư mục tạm (có symlink STCE, Bib, Figures tới thư mục bài), chạy đủ pdflatex–bibtex–pdflatex×2 rồi chép PDF về. Không báo hoàn tất khi log còn undefined. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | BUILD |
 
 ## Liên kết checklist cũ → nhóm mã
 
@@ -254,7 +256,7 @@ Mỗi dòng dưới đây định nghĩa một mã duy nhất. Đây là danh m�
 | Cách viết tác giả | TXT-001; FRONT-009–014 |
 | Khoảng cách quanh phương trình | EQ-005–007 |
 | Nhiều biểu thức trong một phương trình | EQ-003 |
-| Figures/tables | FIG-001–017; TAB-001–025 |
+| Figures/tables | FIG-001–018; TAB-001–025 |
 | Citations/references | REF-001–009; TPL-009 |
 | Biên dịch | QA-004–005 |
 | Kiểm tra chéo AGY | QA-006 |

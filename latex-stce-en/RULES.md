@@ -160,6 +160,7 @@ Mỗi dòng định nghĩa một mã duy nhất theo dạng `STCE-EN-<NHÓM>-<S�
 | STCE-EN-FIG-013 | MUST | Hình không được cắt ngang bất kỳ đoạn văn nào: trên PDF, hình chỉ nằm giữa hai đoạn văn trọn vẹn (hoặc sau heading), không chen vào giữa một đoạn kể cả khi đoạn đó vắt qua trang. Nếu float [ht!] rơi vào đầu/cuối trang làm đoạn văn bị chia, đặt figure giữa hai đoạn và dùng [H] (nạp \usepackage{float}), rồi kiểm tra lại khoảng trống cuối trang. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
 | STCE-EN-FIG-014 | MUST | Được đổi vị trí hình (để tránh cắt đoạn, giảm khoảng trống hoặc giảm số trang) nhưng hình phải nằm trong mục/tiểu mục có trích dẫn hình đó (thường là chỗ trích dẫn đầu tiên); không đưa hình sang mục khác. | Người dùng chốt 6/12/2026 (bài 3610, VOL21N1) | SRC, PDF |
 | STCE-EN-FIG-015 | MUST | Giảm khoảng trống tối đa: sau khi dàn trang phải xem PDF từng trang; nếu cuối trang còn trống vì hình/bảng không vừa, dời hình/bảng xuống sau một hoặc vài đoạn văn trong cùng mục (theo FIG-014, TAB-020), đổi bảng sang bảng dài (TAB-021) hoặc thu nhỏ hình vừa phải, sao cho cuối trang không còn khoảng trống lớn và không tăng số trang. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | PDF |
+| STCE-EN-FIG-016 | MUST | Dàn hình/bảng linh hoạt: thử cả đưa lên (trước một hoặc vài đoạn) lẫn dời xuống (sau một hoặc vài đoạn), và đổi thứ tự hình/bảng với nhau trong cùng mục; không chỉ dời một chiều. Sau mỗi lần dời phải build lại và xem lại mọi trang phía sau, vì khoảng trống thường dịch sang trang khác; lặp tới khi không trang nào còn khoảng trống lớn. Khi người dùng chỉ định "lên/xuống một đoạn" thì làm đúng chỉ định đó trước. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | PDF |
 
 ## TAB — Bảng
 
@@ -220,6 +221,7 @@ Mỗi dòng định nghĩa một mã duy nhất theo dạng `STCE-EN-<NHÓM>-<S�
 | STCE-EN-WORK-003 | MUST | Biên dịch sau nhóm thay đổi lớn và kiểm chứng bản xuất cuối. | Lưu ý §8 | BUILD |
 | STCE-EN-WORK-004 | MUST | Đọc trực tiếp toàn bộ nội dung để đối chiếu; tìm kiếm chỉ định vị, dùng tool đọc file thực có thay vì phụ thuộc tên view_file. | Lưu ý §8; EN-C12 | MANUAL |
 | STCE-EN-WORK-005 | MUST | Sửa trực tiếp bằng công cụ chỉnh sửa file, không script replace hàng loạt nội dung bản thảo. | Lưu ý §8 | MANUAL |
+| STCE-EN-WORK-006 | MUST | Khi thư mục bài nằm trên Google Drive/ổ đồng bộ mà pdflatex báo "fclose: Operation timed out", hoặc cite/ref đột ngột thành "?" hay số trang tụt bất thường, thì build trong thư mục tạm (có symlink STCE, Bib, Figures tới thư mục bài), chạy đủ pdflatex–bibtex–pdflatex×2 rồi chép PDF về. Không báo hoàn tất khi log còn undefined. | Người dùng chốt 6/12/2026 (bài 3776, VOL21N1) | BUILD |
 
 ## Bản đồ checklist §8.1
 
@@ -237,7 +239,7 @@ Mỗi dòng định nghĩa một mã duy nhất theo dạng `STCE-EN-<NHÓM>-<S�
 | Equation environment/labels | EQ-001–003 |
 | Equation comments (tùy chọn) | EQ-010 |
 | Multiple expressions | EQ-006 |
-| Figures/tables | FIG-001–015; TAB-001–021 |
+| Figures/tables | FIG-001–016; TAB-001–021 |
 | Citations/references | REF-001–006 |
 | Compilation | QA-003–004 |
 | AGY cross-check | QA-005 |
