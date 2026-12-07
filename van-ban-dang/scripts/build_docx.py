@@ -3,6 +3,7 @@
 Cách dùng: python3 build_docx.py noi_dung.md meta.json output.docx
 """
 import sys, json, copy, subprocess, tempfile, os
+from docx.text.paragraph import Paragraph
 from docx import Document
 from docx.shared import Pt, Mm
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
@@ -196,9 +197,6 @@ def build(md, meta, out):
             sf(t.add_run(x), S['ty'], True)
         t3 = anchor.insert_paragraph_before(); t3.alignment = C; t3.paragraph_format.space_after = Pt(12)
         sf(t3.add_run('-----' if mode == 'dang' else '¯¯¯¯¯¯¯¯¯¯'), S['ty'])
-    if meta.get('kinh_gui') and mode == 'dang' and not meta.get('cong_van'):
-        print('CẢNH BÁO: văn bản Đảng chỉ có "Kính gửi" khi là công văn (mục 9.2.3 HD 05-HD/VPTW); bỏ qua kinh_gui', file=sys.stderr)
-        meta['kinh_gui'] = []
     if meta.get('kinh_gui'):
         kg = meta['kinh_gui']
         p = anchor.insert_paragraph_before(); p.alignment = C; p.paragraph_format.space_before = Pt(12)
@@ -227,6 +225,15 @@ def build(md, meta, out):
     par(Rc, meta.get('chuc_vu', '').upper(), S['cv'], bold=S['cv_bold'], first=first)
     for _ in range(4): par(Rc, '', 14)
     par(Rc, meta.get('ho_ten', ''), S['name'], bold=True)
+    # giữ khối chữ ký cùng trang với đoạn nội dung cuối (không để trang chỉ có chữ ký)
+    trPr = tb2.rows[0]._tr.get_or_add_trPr()
+    if trPr.find(qn('w:cantSplit')) is None:
+        trPr.append(OxmlElement('w:cantSplit'))
+    prev, kept = sp._p.getprevious(), 0
+    while prev is not None and kept < 2:
+        if prev.tag == qn('w:p') and ''.join(prev.itertext()).strip():
+            Paragraph(prev, sp._parent).paragraph_format.keep_with_next = True; kept += 1
+        prev = prev.getprevious()
     sp._p.addprevious(tb2._tbl); sp._p.getparent().remove(sp._p)
 
     # ---------- landscape marker ----------

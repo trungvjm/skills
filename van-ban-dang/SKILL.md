@@ -73,7 +73,8 @@ Thông số chi tiết: `references/hd05-vptw-2026.md` (Đảng) và `references
 - Đề ký: `T/M CHI BỘ` / `T/M BAN THƯỜNG VỤ` / `T/M ĐẢNG UỶ` (in hoa 14 **đậm**). Chức vụ `BÍ THƯ` hoặc `PHÓ BÍ THƯ` (in hoa 14 **không đậm**). Họ tên in thường 14 đậm, không ghi học hàm, học vị. Ký thay dùng `K/T`, thừa lệnh dùng `T/L`.
 - "Nơi nhận:" in thường 14 đứng, **gạch chân**. Danh sách cỡ 12, mỗi dòng kết thúc bằng `;`, dòng lưu kết thúc bằng `.`. Với công văn, dòng đầu là "- Như trên;".
 - "Kính gửi:" in thường 14 nghiêng, không đậm; tên nơi nhận 14 đứng, mỗi nơi một dòng bắt đầu "- ", kết thúc ";".
-- **Chỉ công văn mới có "Kính gửi"** (mục 9.2.3 HD 05), đặt giữa trang dưới trích yếu; tờ trình dùng "Kính trình" (9.2.4). Báo cáo, kế hoạch, nghị quyết, thông báo… **không có** "Kính gửi": cơ quan nhận (kể cả cấp trên nhận báo cáo) ghi ở "Nơi nhận", ví dụ "- Viện Hàn lâm KH&CN Việt Nam (để báo cáo);". Không tự gõ dòng "**Kính gửi:**" in đậm vào nội dung.
+- "Kính gửi" bắt buộc với công văn (mục 9.2.3 HD 05); tờ trình dùng "Kính trình" (9.2.4). Báo cáo gửi trực tiếp cấp trên (ví dụ NXB báo cáo Viện Hàn lâm) cũng ghi "Kính gửi" khi người dùng yêu cầu: khai báo ở trường `kinh_gui` của meta (không gõ tay vào nội dung), script đặt giữa trang dưới trích yếu, "Kính gửi:" nghiêng, tên nơi nhận đứng. Khi có "Kính gửi" thì dòng đầu "Nơi nhận" là "- Như trên;", không lặp lại cơ quan đã ghi ở "Kính gửi". Không chắc thì hỏi người dùng.
+- Khối "Nơi nhận" + chữ ký không được nằm một mình trên trang: script giữ 2 đoạn nội dung cuối cùng trang với khối chữ ký (keep_with_next, cantSplit); khi soát ảnh phải kiểm tra trang chữ ký.
 - Số trang ở giữa, cách mép trên 10 mm, cỡ 14, không hiện ở trang 1.
 - Viết "uỷ" (dấu trên chữ y) theo cách viết của 05-HD/VPTW: Đảng uỷ, cấp uỷ.
 

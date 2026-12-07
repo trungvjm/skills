@@ -110,8 +110,12 @@ def main(path, meta):
         if _pat in _all: E(f'Còn ghi chú soạn thảo trong văn bản: "{_pat}"')
     # 3d. "Kính gửi" chỉ dùng cho công văn (HD 05-HD/VPTW mục 9.2.3); tờ trình dùng "Kính trình"
     _kg = [p for p in d.paragraphs if p.text.strip().startswith('Kính gửi')]
-    if _kg and meta.get('mode', 'dang') == 'dang' and not meta.get('cong_van'):
-        E('Văn bản Đảng không phải công văn thì không có phần "Kính gửi"; nơi nhận ghi ở phần "Nơi nhận" cuối văn bản')
+    if _kg and not meta.get('kinh_gui'):
+        E('Có dòng "Kính gửi" gõ tay trong nội dung; khai báo nơi gửi ở trường kinh_gui của meta để dựng đúng vị trí, định dạng')
+    if meta.get('kinh_gui'):
+        nn = meta.get('noi_nhan', [])
+        if not nn or not nn[0].strip().startswith('- Như trên'):
+            E('Có "Kính gửi" thì dòng đầu "Nơi nhận" phải là "- Như trên;"')
     for p in _kg:
         r0 = next((r for r in p.runs if r.text.strip()), None)
         if r0 is not None and meta.get('mode', 'dang') == 'dang' and (r0.bold or not r0.italic):
