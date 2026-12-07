@@ -97,6 +97,12 @@ def main(path, meta):
     if n_list: E(f'Có {n_list} đoạn dùng bullet/numbering tự động của Word; phải dùng gạch đầu dòng gõ tay "- "')
     bad_bullets = [p.text[:40] for p in d.paragraphs if re.match(r'^\s*[•●▪◦·]', p.text)]
     if bad_bullets: E(f'Có {len(bad_bullets)} đoạn dùng ký hiệu bullet (•, ●…); chỉ dùng "- " gõ tay')
+    # 3c. VHL: NXB KHTN&CN chỉ viết tắt là "NXB"
+    _all = '\n'.join(p.text for p in d.paragraphs) + '\n'.join(c.text for tb in d.tables[1:] for row in tb.rows for c in row.cells)
+    if 'Nhà xuất bản Khoa học tự nhiên và Công nghệ' in _all and 'NXB KHTN&CN' in _all:
+        E('Tên viết tắt của Nhà xuất bản Khoa học tự nhiên và Công nghệ là "NXB"; còn %d chỗ ghi "NXB KHTN&CN"' % _all.count('NXB KHTN&CN'))
+    for _pat in ['lưu ý có chênh lệch', 'cần đơn vị', 'nêu để tham khảo', 'trong nguồn', '(nếu có', 'xác nhận thông tin', 'Kế toán NXB bổ sung']:
+        if _pat in _all: E(f'Còn ghi chú soạn thảo trong văn bản: "{_pat}"')
     # 4. nội dung: sót ghi chú soạn thảo
     text = '\n'.join(p.text for p in d.paragraphs)
     for tb in d.tables:

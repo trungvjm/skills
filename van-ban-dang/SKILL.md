@@ -47,7 +47,7 @@ Thông số chi tiết: `references/hd05-vptw-2026.md` (Đảng) và `references
    python3 ~/.claude/skills/van-ban-dang/scripts/build_docx.py noi_dung.md meta.json "Ten van ban.docx"
    ```
    Script cần `pandoc` và `python-docx`. Bảng biểu dài có thể đặt sang trang ngang bằng dòng riêng `@@LANDSCAPE@@` trong Markdown (từ đó đến hết văn bản là trang ngang).
-5. **Double check (bắt buộc, xem mục 5).** Chưa qua đủ hai vòng kiểm tra thì không báo là xong.
+5. **Double check (bắt buộc, xem mục 5).** Chưa chạy script kiểm tra, chưa lưu PDF và chưa xem đủ mọi trang bằng vision thì không báo là xong.
 6. Báo người dùng đường dẫn file, kết quả double check và các ô còn trống.
 
 ## 3. Những điểm hay sai
@@ -72,6 +72,10 @@ Thông số chi tiết: `references/hd05-vptw-2026.md` (Đảng) và `references
 - Tên loại cỡ 13–14.
 - Đề ký dùng `TM.`, `KT.`, `TL.`, `TUQ.`; chức vụ in đậm.
 - "Nơi nhận:" cỡ 12 nghiêng đậm; danh sách cỡ 11.
+
+### Tên viết tắt của NXB
+- Nhà xuất bản Khoa học tự nhiên và Công nghệ viết tắt là **NXB**: lần đầu ghi đủ tên kèm "(sau đây gọi tắt là NXB)", các phần sau chỉ ghi "NXB" (hoặc "Nhà xuất bản"), không ghi "NXB KHTN&CN".
+- Báo cáo không được chứa ghi chú soạn thảo: "lưu ý…", "cần đơn vị chốt…", "nếu có…", "trong nguồn", "nêu để tham khảo", tên tài liệu nội bộ dùng làm nguồn. Ghi chú đối chiếu để ở phiếu kiểm chứng riêng.
 
 ## 3a. Không dùng bullet, numbering tự động (bắt buộc)
 
@@ -116,14 +120,25 @@ python3 ~/.claude/skills/van-ban-dang/scripts/check_docx.py "Ten van ban.docx" m
 - Exit code khác 0 nghĩa là còn lỗi: phải sửa, không được giao.
 - Cảnh báo (ô `[...]`, nghi ngắt dòng) phải xem và nêu rõ khi báo người dùng.
 
-**Vòng 2: soát mắt trên bản in**
-- Chuyển sang PDF, xem ảnh trang 1, một trang giữa có bảng, trang có khối ký, và trang đầu phụ lục (nếu có).
-- Soát các điểm script không bắt được:
+**Vòng 2: lưu PDF và soát TỪNG TRANG bằng vision (bắt buộc)**
+```bash
+python3 ~/.claude/skills/van-ban-dang/scripts/render_pages.py "Ten van ban.docx"
+```
+- Script lưu PDF cạnh file .docx, cùng tên (ghi đè PDF cũ), rồi render mọi trang thành ảnh PNG. Mỗi ảnh ghép 2 trang liền nhau.
+- **Phải mở và xem bằng vision (công cụ Read) toàn bộ ảnh script in ra, theo thứ tự, không bỏ trang nào.** Mỗi lần gọi xem tối đa 8 ảnh; văn bản dài thì xem nhiều lượt cho đến hết.
+- Chỉ xem trang đầu, trang ký hay vài trang mẫu là **chưa đạt** vòng 2.
+- Từng trang soát:
+  - Phần đầu văn bản không bị ngắt dòng sai (trang 1).
   - Đường kẻ dưới tiêu đề Đảng dài vừa bằng chữ.
-  - Tên cơ quan không bị ngắt dòng sai.
-  - Khối ký và Nơi nhận nằm cùng một trang, không bị đẩy lẻ sang trang sau.
-  - Bảng không tràn lề.
-  - Số trang ẩn ở trang 1.
+  - Số trang ở giữa phía trên, ẩn ở trang 1.
+  - Không có bullet •, chỉ có "- " gõ tay.
+  - Bảng không tràn lề, tiêu đề bảng không bị tách khỏi bảng.
+  - Không có dòng mồ côi hay trang trắng.
+  - Khối ký và Nơi nhận nằm cùng trang.
+  - Phụ lục xoay ngang đúng chỗ.
+  - Không còn ký hiệu Markdown hay ghi chú soạn thảo.
+- Phát hiện lỗi ở trang nào thì ghi số trang, sửa, dựng lại, rồi chạy lại từ vòng 1.
+- Khi báo người dùng, ghi: "đã xem N/N trang", kèm các lỗi đã sửa.
 
 **Vòng 3: kiểm tra nội dung** (với báo cáo, tờ trình, văn bản có số liệu)
 - Đối chiếu mọi con số, ngày tháng, số hiệu văn bản viện dẫn với tài liệu nguồn.

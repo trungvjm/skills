@@ -250,6 +250,12 @@ def build(md, meta, out):
                 fc = OxmlElement('w:fldChar'); fc.set(qn('w:fldCharType'), kind); run._r.append(fc)
             else:
                 it = OxmlElement('w:instrText'); it.set(qn('xml:space'), 'preserve'); it.text = text; run._r.append(it)
+    # không cho một hàng bảng bị tách sang trang sau
+    for tb in d.tables[2:]:
+        for row in tb.rows:
+            trPr = row._tr.get_or_add_trPr()
+            if trPr.find(qn('w:cantSplit')) is None:
+                trPr.append(OxmlElement('w:cantSplit'))
     d.save(out)
     print('OK', out, 'mode=' + mode)
 
