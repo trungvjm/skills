@@ -78,12 +78,32 @@ def fix_widths(tb, ws):
 def lines(s):
     return [x for x in (s or '').split('\n') if x.strip()]
 
+def manual_dashes(text):
+    """Không dùng bullet/numbering tự động của Word: đổi mọi mục danh sách Markdown
+    thành đoạn văn thường bắt đầu bằng gạch đầu dòng gõ tay "- " hoặc "1. "."""
+    import re
+    out, in_code = [], False
+    for ln in text.split('\n'):
+        if ln.strip().startswith('```'):
+            in_code = not in_code
+        if in_code or ln.lstrip().startswith('|'):
+            out.append(ln); continue
+        m = re.match(r'^\s*[-*+]\s+(.*)$', ln)
+        if m:
+            out += ['', '\\- ' + m.group(1), '']; continue
+        m = re.match(r'^\s*(\d+)[.)]\s+(.*)$', ln)
+        if m:
+            out += ['', m.group(1) + '\\. ' + m.group(2), '']; continue
+        out.append(ln)
+    return '\n'.join(out)
+
 def build(md, meta, out):
     mode = meta.get('mode', 'dang'); S = SPEC[mode]
     tmp = tempfile.mkdtemp()
     body_docx = os.path.join(tmp, 'body.docx')
     md_text = open(md, encoding='utf-8').read()
     md_text = md_text.replace('@@LANDSCAPE@@', '\n\n@@LANDSCAPE@@\n\n')
+    md_text = manual_dashes(md_text)
     if '@@SIGN@@' in md_text:
         md_text = md_text.replace('@@SIGN@@', '\n\n@@SIGN@@\n\n')
     else:

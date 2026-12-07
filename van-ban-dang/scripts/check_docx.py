@@ -89,6 +89,12 @@ def main(path, meta):
         dd, mo = m.group(1), m.group(2)
         if int(dd) < 10 and len(dd) == 1: E(f'Ngày dưới 10 phải có số 0: "{date}"')
         if int(mo) < 3 and len(mo) == 1: E(f'Tháng dưới 3 phải có số 0: "{date}"')
+    # 3b. không dùng bullet/numbering tự động
+    W_NS = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+    n_list = sum(1 for p in d.element.body.iter(W_NS + 'p') if p.find('.//' + W_NS + 'numPr') is not None)
+    if n_list: E(f'Có {n_list} đoạn dùng bullet/numbering tự động của Word; phải dùng gạch đầu dòng gõ tay "- "')
+    bad_bullets = [p.text[:40] for p in d.paragraphs if re.match(r'^\s*[•●▪◦·]', p.text)]
+    if bad_bullets: E(f'Có {len(bad_bullets)} đoạn dùng ký hiệu bullet (•, ●…); chỉ dùng "- " gõ tay')
     # 4. nội dung: sót ghi chú soạn thảo
     text = '\n'.join(p.text for p in d.paragraphs)
     for tb in d.tables:

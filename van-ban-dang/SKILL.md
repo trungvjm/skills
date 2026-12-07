@@ -73,6 +73,13 @@ Thông số chi tiết: `references/hd05-vptw-2026.md` (Đảng) và `references
 - Đề ký dùng `TM.`, `KT.`, `TL.`, `TUQ.`; chức vụ in đậm.
 - "Nơi nhận:" cỡ 12 nghiêng đậm; danh sách cỡ 11.
 
+## 3a. Không dùng bullet, numbering tự động (bắt buộc)
+
+- Không dùng định dạng danh sách của Word (bullet •, ●, ▪ hay numbering tự động).
+- Các ý liệt kê viết thành đoạn văn thường, đầu đoạn gõ tay "- ". Đánh số thì gõ tay "1.", "a)".
+- Trong Markdown cứ viết "- " như bình thường. `build_docx.py` tự chuyển các mục này thành đoạn văn thường có "- " gõ tay.
+- `check_docx.py` báo lỗi nếu còn đoạn nào dùng numbering của Word hoặc ký hiệu bullet.
+
 ## 3b. Quy tắc viết tắt thống nhất (bắt buộc)
 
 - Cụm từ cần viết tắt: lần xuất hiện đầu tiên viết đầy đủ, ngay sau là chữ viết tắt trong ngoặc đơn, ví dụ "Nhà xuất bản Khoa học tự nhiên và Công nghệ (NXB KHTN&CN)".
@@ -91,6 +98,7 @@ Thông số chi tiết: `references/hd05-vptw-2026.md` (Đảng) và `references
 - [ ] Phông Times New Roman, màu đen, không còn phông theme hay chữ màu.
 - [ ] Cỡ chữ và kiểu chữ của từng thành phần đúng bảng tham chiếu.
 - [ ] Số ký hiệu đúng mẫu của chế độ đã chọn. Ngày dưới 10 và tháng dưới 3 có số 0 phía trước.
+- [ ] Không có bullet hay numbering tự động; chỉ dùng "- " gõ tay.
 - [ ] Viết tắt thống nhất: cụm từ đã quy ước viết tắt thì phần sau chỉ dùng chữ viết tắt.
 - [ ] Không còn ghi chú soạn thảo, thẻ nguồn hay chữ "TODO" trong bản phát hành.
 - [ ] Số trang ở giữa phía trên, ẩn ở trang 1.
