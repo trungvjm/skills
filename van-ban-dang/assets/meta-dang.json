@@ -1,0 +1,20 @@
+{
+  "mode": "dang",
+  "cap_tren": "ĐẢNG BỘ VIỆN HÀN LÂM\nKHOA HỌC VÀ CÔNG NGHỆ VIỆT NAM",
+  "co_quan": "CHI BỘ NHÀ XUẤT BẢN\nKHOA HỌC TỰ NHIÊN VÀ CÔNG NGHỆ",
+  "so_ky_hieu": "Số ...-BC/CB",
+  "dia_danh_ngay": "Hà Nội, ngày     tháng     năm 2026",
+  "ten_loai": "BÁO CÁO",
+  "trich_yeu": "kết quả thực hiện ...",
+  "cong_van": false,
+  "kinh_gui": [],
+  "du_thao": "",
+  "noi_nhan": [
+    "- Đảng uỷ Viện Hàn lâm (để báo cáo);",
+    "- Đảng viên trong chi bộ;",
+    "- Lưu Chi bộ."
+  ],
+  "quyen_han": "T/M CHI BỘ",
+  "chuc_vu": "BÍ THƯ",
+  "ho_ten": "Họ và tên"
+}

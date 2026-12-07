@@ -1,0 +1,113 @@
+---
+name: van-ban-dang
+description: "Soạn và trình bày văn bản của Đảng (chi bộ, đảng uỷ, cấp uỷ, cơ quan đảng) ra file .docx đúng thể thức theo Hướng dẫn 05-HD/VPTW ngày 27/5/2026 (thay Hướng dẫn 36-HD/VPTW); có chế độ văn bản hành chính theo Nghị định 30/2020/NĐ-CP. Dùng khi người dùng gọi /van-ban-dang, hoặc cần soạn/chuẩn hoá công văn, báo cáo, nghị quyết, tờ trình, kế hoạch, thông báo của chi bộ/đảng uỷ hay của cơ quan, đơn vị sự nghiệp; kiểm tra thể thức văn bản Đảng hoặc văn bản hành chính."
+---
+
+# Văn bản Đảng (và văn bản hành chính NĐ 30)
+
+Alias gọi nhanh: `/van-ban-dang`.
+
+## 1. Chọn chế độ thể thức (bước bắt buộc, làm trước khi soạn)
+
+| Ai ban hành / ai ký | Chế độ | Căn cứ |
+| --- | --- | --- |
+| Chi bộ, đảng uỷ, ban thường vụ, cấp uỷ, uỷ ban kiểm tra, cơ quan tham mưu của Đảng, đại hội đảng | `dang` | Hướng dẫn 05-HD/VPTW ngày 27/5/2026 của Văn phòng Trung ương Đảng (thực hiện Quy định 399-QĐ/TW ngày 09/01/2026) |
+| **Viện Hàn lâm KH&CN Việt Nam (VHL) và mọi đơn vị trực thuộc VHL** (NXB KHTN&CN, các viện, tạp chí…), kể cả khi người ký là thủ trưởng (Giám đốc, Viện trưởng) | `dang` | VHL là đơn vị sự nghiệp của Đảng (05-HD/VPTW ghi ký hiệu riêng VHLKHCNVN) |
+| Cơ quan nhà nước, đơn vị sự nghiệp **không** thuộc khối Đảng (bộ, sở, UBND, trường đại học công lập…) | `nd30` | Phụ lục I Nghị định 30/2020/NĐ-CP |
+
+- Hướng dẫn 36-HD/VPTW (2018) đã hết hiệu lực; không dùng nữa.
+- Văn bản Đảng dùng chung khổ A4, phông Times New Roman, lề trái 30 mm và lề phải 15 mm như NĐ 30, nhưng **tiêu đề, cỡ chữ, cách ghi số ký hiệu, đề ký và nơi nhận khác NĐ 30**. Không trộn hai thể thức trong một văn bản.
+- Người dùng nói "theo NĐ 30" cho một văn bản của chi bộ/đảng uỷ: nhắc ngắn rằng văn bản Đảng theo 05-HD/VPTW, phần kỹ thuật chung (khổ giấy, lề, phông) vẫn tương thích NĐ 30; nếu người dùng vẫn muốn NĐ 30 thì làm theo người dùng.
+- Không chắc ai ký thì hỏi một câu trước khi dựng file.
+
+### Quy tắc riêng cho VHL và đơn vị trực thuộc (bắt buộc)
+- Mọi văn bản của NXB và các đơn vị thuộc VHL trình bày theo thể thức Đảng: tiêu đề "ĐẢNG CỘNG SẢN VIỆT NAM", có dấu sao (*), số ký hiệu dạng `Số 15-BC/NXB` (không có dấu hai chấm).
+- Quy tắc nội bộ của VHL: tên cơ quan cấp trên ở trang đầu luôn ngắt dòng sau chữ "VIỆN HÀN LÂM":
+  ```
+  VIỆN HÀN LÂM
+  KHOA HỌC VÀ CÔNG NGHỆ VIỆT NAM
+  NHÀ XUẤT BẢN KHOA HỌC TỰ NHIÊN VÀ CÔNG NGHỆ   ← tên đơn vị ban hành (in đậm)
+  *
+  Số ...-BC/NXB
+  ```
+  Không ngắt thành "VIỆN HÀN LÂM KHOA HỌC / VÀ CÔNG NGHỆ VIỆT NAM". Tên đơn vị ban hành quá dài thì ngắt ở chỗ hợp nghĩa, ví dụ "NHÀ XUẤT BẢN KHOA HỌC / TỰ NHIÊN VÀ CÔNG NGHỆ".
+- Văn bản của chi bộ trong VHL thì dùng tên đảng bộ cấp trên và tên chi bộ (ví dụ "ĐẢNG BỘ VIỆN HÀN LÂM … / CHI BỘ …"), đề ký `T/M CHI BỘ`.
+- Thủ trưởng đơn vị ký trực tiếp: `GIÁM ĐỐC` / Họ tên. Cấp phó ký thay: `K/T GIÁM ĐỐC` / `PHÓ GIÁM ĐỐC` / Họ tên. Trong chế độ `dang`, chức vụ người ký không in đậm.
+- Mẫu meta: `assets/meta-nxb-vhl.json`.
+
+Thông số chi tiết: `references/hd05-vptw-2026.md` (Đảng) và `references/nd30-2020.md` (hành chính). Đọc file tương ứng trước khi trình bày.
+
+## 2. Quy trình
+
+1. Xác định: chế độ, tên loại văn bản (công văn, báo cáo, nghị quyết, tờ trình, kế hoạch, thông báo, quyết định…), cơ quan cấp trên trực tiếp, cơ quan ban hành, số/ký hiệu, địa danh, ngày, trích yếu, nơi nhận, quyền hạn đề ký, chức vụ, họ tên người ký. Thiếu thông tin thì để trống có đánh dấu, không bịa (số văn bản để `...`).
+2. Soạn nội dung bằng Markdown (tiêu đề `#`, `##`… cho phần/mục; bảng Markdown cho bảng biểu). Văn phong hành chính, ngắn gọn; viện dẫn văn bản ghi đủ tên loại, số ký hiệu, ngày, cơ quan ban hành, trích yếu ở lần đầu.
+3. Viết file meta JSON. Mẫu: `assets/meta-nxb-vhl.json` (đơn vị thuộc VHL), `assets/meta-dang.json` (chi bộ), `assets/meta-nd30.json` (hành chính ngoài khối Đảng).
+4. Dựng file:
+   ```bash
+   python3 ~/.claude/skills/van-ban-dang/scripts/build_docx.py noi_dung.md meta.json "Ten van ban.docx"
+   ```
+   Script cần `pandoc` và `python-docx`. Bảng biểu dài có thể đặt sang trang ngang bằng dòng riêng `@@LANDSCAPE@@` trong Markdown (từ đó đến hết văn bản là trang ngang).
+5. **Double check (bắt buộc, xem mục 5).** Chưa qua đủ hai vòng kiểm tra thì không báo là xong.
+6. Báo người dùng đường dẫn file, kết quả double check và các ô còn trống.
+
+## 3. Những điểm hay sai
+
+**Văn bản Đảng (05-HD/VPTW):**
+- Tiêu đề "ĐẢNG CỘNG SẢN VIỆT NAM" ở góc phải, in hoa cỡ 15 đứng đậm, có đường kẻ ngang nét liền dài bằng tiêu đề.
+- Góc trái là tên cơ quan cấp trên trực tiếp (in hoa 14 đứng) và tên cơ quan ban hành (in hoa 14 đứng đậm). Bên dưới là dấu sao (*).
+- Số ký hiệu ghi **không có dấu hai chấm**: `Số 15-BC/CB`, `Số 03-CV/ĐU`. Số dưới 10 thêm số 0, giữa số và ký hiệu là gạch nối, giữa tên loại và cơ quan là gạch chéo.
+- Ký hiệu cơ quan: chi bộ `CB`, đảng uỷ `ĐU`, uỷ ban kiểm tra `UBKT`, Viện Hàn lâm KH&CN VN `VHLKHCNVN`.
+- Công văn không có tên loại. Trích yếu "về việc …" in thường cỡ 12 nghiêng, đặt dưới số ký hiệu.
+- Tên loại văn bản in hoa cỡ 16 đậm. Trích yếu in thường cỡ 14 đậm. Bên dưới là `-----` (05 gạch nối).
+- Nội dung cỡ 14, dàn đều hai lề, lùi đầu dòng 10 mm, cách đoạn ≥ 6pt, giãn dòng Exactly 18–22pt, kết thúc bằng dấu chấm.
+- Đề ký: `T/M CHI BỘ` / `T/M BAN THƯỜNG VỤ` / `T/M ĐẢNG UỶ` (in hoa 14 **đậm**). Chức vụ `BÍ THƯ` hoặc `PHÓ BÍ THƯ` (in hoa 14 **không đậm**). Họ tên in thường 14 đậm, không ghi học hàm, học vị. Ký thay dùng `K/T`, thừa lệnh dùng `T/L`.
+- "Nơi nhận:" in thường 14 đứng, **gạch chân**. Danh sách cỡ 12, mỗi dòng kết thúc bằng `;`, dòng lưu kết thúc bằng `.`. Với công văn, dòng đầu là "- Như trên;".
+- "Kính gửi:" in thường 14 nghiêng; tên nơi nhận 14 đứng.
+- Số trang ở giữa, cách mép trên 10 mm, cỡ 14, không hiện ở trang 1.
+- Viết "uỷ" (dấu trên chữ y) theo cách viết của 05-HD/VPTW: Đảng uỷ, cấp uỷ.
+
+**Văn bản hành chính (NĐ 30):** xem `references/nd30-2020.md`. Khác biệt chính so với văn bản Đảng:
+- Số ký hiệu có dấu hai chấm: `Số: 15/BC-NXB`.
+- Quốc hiệu cỡ 12–13, tiêu ngữ cỡ 13–14.
+- Tên loại cỡ 13–14.
+- Đề ký dùng `TM.`, `KT.`, `TL.`, `TUQ.`; chức vụ in đậm.
+- "Nơi nhận:" cỡ 12 nghiêng đậm; danh sách cỡ 11.
+
+## 4. Checklist trước khi giao
+
+- [ ] Đúng chế độ (Đảng hoặc NĐ 30) theo người ký.
+- [ ] Khổ A4. Lề trên 20, dưới 20, trái 30, phải 15 mm (văn bản Đảng). Với NĐ 30 thì nằm trong khoảng cho phép.
+- [ ] Phông Times New Roman, màu đen, không còn phông theme hay chữ màu.
+- [ ] Cỡ chữ và kiểu chữ của từng thành phần đúng bảng tham chiếu.
+- [ ] Số ký hiệu đúng mẫu của chế độ đã chọn. Ngày dưới 10 và tháng dưới 3 có số 0 phía trước.
+- [ ] Không còn ghi chú soạn thảo, thẻ nguồn hay chữ "TODO" trong bản phát hành.
+- [ ] Số trang ở giữa phía trên, ẩn ở trang 1.
+- [ ] Phụ lục (nếu có): "Phụ lục" và số thứ tự trên một dòng riêng; tiêu đề phụ lục; chỉ dẫn "Kèm theo … số …, ngày …".
+
+## 5. Quy tắc double check (bắt buộc trước khi giao file)
+
+Mọi văn bản dựng bằng skill này phải qua **hai vòng kiểm tra độc lập**. Vòng nào phát hiện lỗi thì sửa, dựng lại, rồi chạy lại từ vòng 1.
+
+**Vòng 1: kiểm tra tự động**
+```bash
+python3 ~/.claude/skills/van-ban-dang/scripts/check_docx.py "Ten van ban.docx" meta.json
+```
+- Script kiểm tra: khổ giấy và lề, phông, tiêu đề Đảng hoặc Quốc hiệu, dấu sao, dấu hai chấm sau "Số" (Đảng: không có; NĐ 30: có), quy tắc VHL ("VIỆN HÀN LÂM" một dòng riêng), số 0 trước ngày và tháng, dấu câu ở Nơi nhận, gạch chân "Nơi nhận", T/M – K/T – T/L, chức vụ không in đậm, học hàm học vị trước tên, ghi chú soạn thảo còn sót, khối ký đặt trước phụ lục, ngắt dòng ở trang 1 khi in.
+- Exit code khác 0 nghĩa là còn lỗi: phải sửa, không được giao.
+- Cảnh báo (ô `[...]`, nghi ngắt dòng) phải xem và nêu rõ khi báo người dùng.
+
+**Vòng 2: soát mắt trên bản in**
+- Chuyển sang PDF, xem ảnh trang 1, một trang giữa có bảng, trang có khối ký, và trang đầu phụ lục (nếu có).
+- Soát các điểm script không bắt được:
+  - Đường kẻ dưới tiêu đề Đảng dài vừa bằng chữ.
+  - Tên cơ quan không bị ngắt dòng sai.
+  - Khối ký và Nơi nhận nằm cùng một trang, không bị đẩy lẻ sang trang sau.
+  - Bảng không tràn lề.
+  - Số trang ẩn ở trang 1.
+
+**Vòng 3: kiểm tra nội dung** (với báo cáo, tờ trình, văn bản có số liệu)
+- Đối chiếu mọi con số, ngày tháng, số hiệu văn bản viện dẫn với tài liệu nguồn.
+- Số liệu không tìm thấy nguồn thì để `[...]` và liệt kê riêng cho người dùng, không tự điền.
+- Văn bản gửi ra ngoài hoặc trình cấp trên: giao một reviewer độc lập (model mạnh, ví dụ Opus) đọc lại đối chiếu checklist mục 4 trước khi giao.
+
+Khi báo người dùng, ghi rõ: đã chạy những vòng nào, số lỗi đã sửa, các cảnh báo còn lại.
