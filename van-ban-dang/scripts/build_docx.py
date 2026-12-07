@@ -196,6 +196,9 @@ def build(md, meta, out):
             sf(t.add_run(x), S['ty'], True)
         t3 = anchor.insert_paragraph_before(); t3.alignment = C; t3.paragraph_format.space_after = Pt(12)
         sf(t3.add_run('-----' if mode == 'dang' else '¯¯¯¯¯¯¯¯¯¯'), S['ty'])
+    if meta.get('kinh_gui') and mode == 'dang' and not meta.get('cong_van'):
+        print('CẢNH BÁO: văn bản Đảng chỉ có "Kính gửi" khi là công văn (mục 9.2.3 HD 05-HD/VPTW); bỏ qua kinh_gui', file=sys.stderr)
+        meta['kinh_gui'] = []
     if meta.get('kinh_gui'):
         kg = meta['kinh_gui']
         p = anchor.insert_paragraph_before(); p.alignment = C; p.paragraph_format.space_before = Pt(12)

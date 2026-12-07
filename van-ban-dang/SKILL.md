@@ -31,7 +31,17 @@ Alias gọi nhanh: `/van-ban-dang`.
   Số ...-BC/NXB
   ```
   Viết tắt "VN", không viết "VIỆT NAM" ở dòng này (quy tắc nội bộ VHL). Không ngắt thành "VIỆN HÀN LÂM KHOA HỌC / VÀ CÔNG NGHỆ VIỆT NAM". Tên đơn vị ban hành quá dài thì ngắt ở chỗ hợp nghĩa, ví dụ "NHÀ XUẤT BẢN KHOA HỌC / TỰ NHIÊN VÀ CÔNG NGHỆ".
-- Văn bản của chi bộ trong VHL thì dùng tên đảng bộ cấp trên và tên chi bộ (ví dụ "ĐẢNG BỘ VIỆN HÀN LÂM … / CHI BỘ …"), đề ký `T/M CHI BỘ`.
+- Văn bản của chi bộ trong VHL (ví dụ báo cáo của Chi bộ NXB gửi Đảng uỷ Viện Hàn lâm):
+  ```
+  ĐẢNG BỘ VIỆN HÀN LÂM                     ĐẢNG CỘNG SẢN VIỆT NAM
+  KHOA HỌC VÀ CÔNG NGHỆ VN
+  CHI BỘ NHÀ XUẤT BẢN KHOA HỌC   (đậm)
+  TỰ NHIÊN VÀ CÔNG NGHỆ          (đậm)
+               *
+         Số    -BC/CB
+  ```
+  Ký hiệu dùng "/CB"; đề ký `T/M CHI BỘ` / `BÍ THƯ` / họ tên; Nơi nhận ghi "- Đảng uỷ Viện Hàn lâm (để báo cáo);" … "- Lưu Chi bộ.". Không có "Kính gửi". Mẫu: `assets/meta-chibo-nxb.json`.
+- Phân biệt: văn bản chính quyền của NXB (Giám đốc ký) dùng "VIỆN HÀN LÂM / … / NHÀ XUẤT BẢN …", ký hiệu "/NXB"; văn bản của Chi bộ NXB (Bí thư ký) dùng "ĐẢNG BỘ VIỆN HÀN LÂM / … / CHI BỘ …", ký hiệu "/CB". Hỏi rõ trước khi soạn nếu chưa biết là văn bản nào.
 - Thủ trưởng đơn vị ký trực tiếp: `GIÁM ĐỐC` / Họ tên. Cấp phó ký thay: `K/T GIÁM ĐỐC` / `PHÓ GIÁM ĐỐC` / Họ tên. Trong chế độ `dang`, chức vụ người ký không in đậm.
 - Mẫu meta: `assets/meta-nxb-vhl.json`.
 
@@ -62,7 +72,8 @@ Thông số chi tiết: `references/hd05-vptw-2026.md` (Đảng) và `references
 - Nội dung cỡ 14, dàn đều hai lề, lùi đầu dòng 10 mm, cách đoạn ≥ 6pt, giãn dòng Exactly 18–22pt, kết thúc bằng dấu chấm.
 - Đề ký: `T/M CHI BỘ` / `T/M BAN THƯỜNG VỤ` / `T/M ĐẢNG UỶ` (in hoa 14 **đậm**). Chức vụ `BÍ THƯ` hoặc `PHÓ BÍ THƯ` (in hoa 14 **không đậm**). Họ tên in thường 14 đậm, không ghi học hàm, học vị. Ký thay dùng `K/T`, thừa lệnh dùng `T/L`.
 - "Nơi nhận:" in thường 14 đứng, **gạch chân**. Danh sách cỡ 12, mỗi dòng kết thúc bằng `;`, dòng lưu kết thúc bằng `.`. Với công văn, dòng đầu là "- Như trên;".
-- "Kính gửi:" in thường 14 nghiêng; tên nơi nhận 14 đứng.
+- "Kính gửi:" in thường 14 nghiêng, không đậm; tên nơi nhận 14 đứng, mỗi nơi một dòng bắt đầu "- ", kết thúc ";".
+- **Chỉ công văn mới có "Kính gửi"** (mục 9.2.3 HD 05), đặt giữa trang dưới trích yếu; tờ trình dùng "Kính trình" (9.2.4). Báo cáo, kế hoạch, nghị quyết, thông báo… **không có** "Kính gửi": cơ quan nhận (kể cả cấp trên nhận báo cáo) ghi ở "Nơi nhận", ví dụ "- Viện Hàn lâm KH&CN Việt Nam (để báo cáo);". Không tự gõ dòng "**Kính gửi:**" in đậm vào nội dung.
 - Số trang ở giữa, cách mép trên 10 mm, cỡ 14, không hiện ở trang 1.
 - Viết "uỷ" (dấu trên chữ y) theo cách viết của 05-HD/VPTW: Đảng uỷ, cấp uỷ.
 

@@ -81,8 +81,11 @@ def main(path, meta):
     joined = ' '.join(left)
     if 'VIỆN HÀN LÂM' in joined:
         if mode != 'dang': E('Đơn vị thuộc Viện Hàn lâm phải dùng thể thức Đảng (mode=dang)')
-        if left[0] != 'VIỆN HÀN LÂM':
-            E('Quy tắc VHL: dòng đầu phải là đúng "VIỆN HÀN LÂM", xuống dòng "KHOA HỌC VÀ CÔNG NGHỆ VN"')
+        if left[0] not in ('VIỆN HÀN LÂM', 'ĐẢNG BỘ VIỆN HÀN LÂM', 'ĐẢNG UỶ VIỆN HÀN LÂM'):
+            E('Quy tắc VHL: dòng đầu phải là đúng "VIỆN HÀN LÂM" (hoặc "ĐẢNG BỘ VIỆN HÀN LÂM" với văn bản chi bộ), xuống dòng "KHOA HỌC VÀ CÔNG NGHỆ VN"')
+        if any(x.startswith('CHI BỘ') for x in left):
+            if (meta.get('quyen_han') or '').upper() != 'T/M CHI BỘ': E('Văn bản chi bộ: đề ký phải là "T/M CHI BỘ"')
+            if not re.search(r'-[A-ZĐ]+/CB\b', ' '.join(left)): E('Văn bản chi bộ: ký hiệu phải kết thúc "/CB" (ví dụ "Số 05-BC/CB")')
         elif len(left) > 1 and left[1] != 'KHOA HỌC VÀ CÔNG NGHỆ VN' and left[1].startswith('KHOA HỌC VÀ CÔNG NGHỆ'):
             E('Quy tắc VHL: dòng thứ hai phải là "KHOA HỌC VÀ CÔNG NGHỆ VN" (viết tắt VN)')
     date = next((x for x in right if 'ngày' in x), '')
@@ -103,6 +106,14 @@ def main(path, meta):
         E('Tên viết tắt của Nhà xuất bản Khoa học tự nhiên và Công nghệ là "NXB"; còn %d chỗ ghi "NXB KHTN&CN"' % _all.count('NXB KHTN&CN'))
     for _pat in ['lưu ý có chênh lệch', 'cần đơn vị', 'nêu để tham khảo', 'trong nguồn', '(nếu có', 'xác nhận thông tin', 'Kế toán NXB bổ sung']:
         if _pat in _all: E(f'Còn ghi chú soạn thảo trong văn bản: "{_pat}"')
+    # 3d. "Kính gửi" chỉ dùng cho công văn (HD 05-HD/VPTW mục 9.2.3); tờ trình dùng "Kính trình"
+    _kg = [p for p in d.paragraphs if p.text.strip().startswith('Kính gửi')]
+    if _kg and meta.get('mode', 'dang') == 'dang' and not meta.get('cong_van'):
+        E('Văn bản Đảng không phải công văn thì không có phần "Kính gửi"; nơi nhận ghi ở phần "Nơi nhận" cuối văn bản')
+    for p in _kg:
+        r0 = next((r for r in p.runs if r.text.strip()), None)
+        if r0 is not None and meta.get('mode', 'dang') == 'dang' and (r0.bold or not r0.italic):
+            E('"Kính gửi:" phải in thường, nghiêng, không đậm (cỡ 14)')
     # 4. nội dung: sót ghi chú soạn thảo
     text = '\n'.join(p.text for p in d.paragraphs)
     for tb in d.tables:
