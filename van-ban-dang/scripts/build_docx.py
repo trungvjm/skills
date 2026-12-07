@@ -3,6 +3,8 @@
 Cách dùng: python3 build_docx.py noi_dung.md meta.json output.docx
 """
 import sys, json, copy, subprocess, tempfile, os
+import re
+from docx.shared import RGBColor
 from docx.text.paragraph import Paragraph
 from docx import Document
 from docx.shared import Pt, Mm
@@ -97,6 +99,34 @@ def manual_dashes(text):
             out += ['', m.group(1) + '\\. ' + m.group(2), '']; continue
         out.append(ln)
     return '\n'.join(out)
+
+PH_RE = re.compile(r'\[[^\[\]]*(?:\.\.\.|…)[^\[\]]*\]')
+
+def red_placeholders(d):
+    """Tô đỏ các ô [...] cần điền (cả trong bảng), tách run để chỉ phần ngoặc vuông đỏ."""
+    def paras():
+        for p in d.paragraphs: yield p
+        for t in d.tables:
+            for row in t.rows:
+                for c in row.cells:
+                    for p in c.paragraphs: yield p
+    n = 0
+    for p in paras():
+        for r in list(p.runs):
+            txt = r.text
+            if not PH_RE.search(txt): continue
+            parts, last = [], 0
+            for m in PH_RE.finditer(txt):
+                if m.start() > last: parts.append((txt[last:m.start()], False))
+                parts.append((m.group(), True)); last = m.end()
+            if last < len(txt): parts.append((txt[last:], False))
+            for seg, red in parts:
+                nr = copy.deepcopy(r._r); r._r.addprevious(nr)
+                from docx.text.run import Run
+                rr = Run(nr, p); rr.text = seg
+                if red: rr.font.color.rgb = RGBColor(0xFF, 0, 0); n += 1
+            r._r.getparent().remove(r._r)
+    return n
 
 def build(md, meta, out):
     mode = meta.get('mode', 'dang'); S = SPEC[mode]
@@ -266,6 +296,8 @@ def build(md, meta, out):
             trPr = row._tr.get_or_add_trPr()
             if trPr.find(qn('w:cantSplit')) is None:
                 trPr.append(OxmlElement('w:cantSplit'))
+    if not meta.get('no_red_placeholders'):
+        print('Tô đỏ', red_placeholders(d), 'ô [...] cần điền')
     d.save(out)
     print('OK', out, 'mode=' + mode)
 
