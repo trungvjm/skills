@@ -25,12 +25,12 @@ Alias gọi nhanh: `/van-ban-dang`.
 - Quy tắc nội bộ của VHL: tên cơ quan cấp trên ở trang đầu luôn ngắt dòng sau chữ "VIỆN HÀN LÂM":
   ```
   VIỆN HÀN LÂM
-  KHOA HỌC VÀ CÔNG NGHỆ VIỆT NAM
+  KHOA HỌC VÀ CÔNG NGHỆ VN
   NHÀ XUẤT BẢN KHOA HỌC TỰ NHIÊN VÀ CÔNG NGHỆ   ← tên đơn vị ban hành (in đậm)
   *
   Số ...-BC/NXB
   ```
-  Không ngắt thành "VIỆN HÀN LÂM KHOA HỌC / VÀ CÔNG NGHỆ VIỆT NAM". Tên đơn vị ban hành quá dài thì ngắt ở chỗ hợp nghĩa, ví dụ "NHÀ XUẤT BẢN KHOA HỌC / TỰ NHIÊN VÀ CÔNG NGHỆ".
+  Viết tắt "VN", không viết "VIỆT NAM" ở dòng này (quy tắc nội bộ VHL). Không ngắt thành "VIỆN HÀN LÂM KHOA HỌC / VÀ CÔNG NGHỆ VIỆT NAM". Tên đơn vị ban hành quá dài thì ngắt ở chỗ hợp nghĩa, ví dụ "NHÀ XUẤT BẢN KHOA HỌC / TỰ NHIÊN VÀ CÔNG NGHỆ".
 - Văn bản của chi bộ trong VHL thì dùng tên đảng bộ cấp trên và tên chi bộ (ví dụ "ĐẢNG BỘ VIỆN HÀN LÂM … / CHI BỘ …"), đề ký `T/M CHI BỘ`.
 - Thủ trưởng đơn vị ký trực tiếp: `GIÁM ĐỐC` / Họ tên. Cấp phó ký thay: `K/T GIÁM ĐỐC` / `PHÓ GIÁM ĐỐC` / Họ tên. Trong chế độ `dang`, chức vụ người ký không in đậm.
 - Mẫu meta: `assets/meta-nxb-vhl.json`.

@@ -82,7 +82,9 @@ def main(path, meta):
     if 'VIỆN HÀN LÂM' in joined:
         if mode != 'dang': E('Đơn vị thuộc Viện Hàn lâm phải dùng thể thức Đảng (mode=dang)')
         if left[0] != 'VIỆN HÀN LÂM':
-            E('Quy tắc VHL: dòng đầu phải là đúng "VIỆN HÀN LÂM", xuống dòng "KHOA HỌC VÀ CÔNG NGHỆ VIỆT NAM"')
+            E('Quy tắc VHL: dòng đầu phải là đúng "VIỆN HÀN LÂM", xuống dòng "KHOA HỌC VÀ CÔNG NGHỆ VN"')
+        elif len(left) > 1 and left[1] != 'KHOA HỌC VÀ CÔNG NGHỆ VN' and left[1].startswith('KHOA HỌC VÀ CÔNG NGHỆ'):
+            E('Quy tắc VHL: dòng thứ hai phải là "KHOA HỌC VÀ CÔNG NGHỆ VN" (viết tắt VN)')
     date = next((x for x in right if 'ngày' in x), '')
     m = re.search(r'ngày\s+(\d+)\s+tháng\s+(\d+)', date)
     if m:
