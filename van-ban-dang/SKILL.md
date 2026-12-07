@@ -160,3 +160,8 @@ python3 ~/.claude/skills/van-ban-dang/scripts/render_pages.py "Ten van ban.docx"
 - Văn bản gửi ra ngoài hoặc trình cấp trên: giao một reviewer độc lập (model mạnh, ví dụ Opus) đọc lại đối chiếu checklist mục 4 trước khi giao.
 
 Khi báo người dùng, ghi rõ: đã chạy những vòng nào, số lỗi đã sửa, các cảnh báo còn lại.
+
+## Ghép phụ lục vào báo cáo
+- Phụ lục (mẫu bảng biểu của cấp trên) phải nằm trong cùng file báo cáo, sau khối chữ ký: `python3 scripts/merge_appendix.py <bao_cao.docx> <phu_luc.docx>` (trang mới, giữ hướng ngang/lề và style của phụ lục, số trang chạy tiếp).
+- Chỉ ghép các phụ lục thuộc phạm vi đơn vị; bỏ phần hướng dẫn chung, danh mục phụ lục và các phụ lục/mục không phải báo cáo.
+- Ô thuộc phạm vi nhưng chưa có số liệu ghi "chưa có số liệu"; không thuộc phạm vi ghi "–" (nếu mẫu quy định như vậy).
