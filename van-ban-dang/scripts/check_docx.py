@@ -86,8 +86,10 @@ def main(path, meta):
         if any(x.startswith('CHI BỘ') for x in left):
             if (meta.get('quyen_han') or '').upper() != 'T/M CHI BỘ': E('Văn bản chi bộ: đề ký phải là "T/M CHI BỘ"')
             if not re.search(r'-[A-ZĐ]+/CB\b', ' '.join(left)): E('Văn bản chi bộ: ký hiệu phải kết thúc "/CB" (ví dụ "Số 05-BC/CB")')
-        elif len(left) > 1 and left[1] != 'KHOA HỌC VÀ CÔNG NGHỆ VN' and left[1].startswith('KHOA HỌC VÀ CÔNG NGHỆ'):
-            E('Quy tắc VHL: dòng thứ hai phải là "KHOA HỌC VÀ CÔNG NGHỆ VN" (viết tắt VN)')
+        elif len(left) > 1 and left[1].startswith('KHOA HỌC VÀ CÔNG NGHỆ'):
+            _need = 'KHOA HỌC VÀ CÔNG NGHỆ VIỆT NAM' if left[0].startswith('ĐẢNG') else 'KHOA HỌC VÀ CÔNG NGHỆ VN'
+            if left[1] != _need:
+                E(f'Quy tắc VHL: dòng thứ hai phải là "{_need}" (có "ĐẢNG BỘ"/"ĐẢNG UỶ" thì viết đủ VIỆT NAM; chỉ "VIỆN HÀN LÂM" thì viết tắt VN)')
     date = next((x for x in right if 'ngày' in x), '')
     m = re.search(r'ngày\s+(\d+)\s+tháng\s+(\d+)', date)
     if m:

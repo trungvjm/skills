@@ -30,11 +30,11 @@ Alias gọi nhanh: `/van-ban-dang`.
   *
   Số ...-BC/NXB
   ```
-  Viết tắt "VN", không viết "VIỆT NAM" ở dòng này (quy tắc nội bộ VHL). Không ngắt thành "VIỆN HÀN LÂM KHOA HỌC / VÀ CÔNG NGHỆ VIỆT NAM". Tên đơn vị ban hành quá dài thì ngắt ở chỗ hợp nghĩa, ví dụ "NHÀ XUẤT BẢN KHOA HỌC / TỰ NHIÊN VÀ CÔNG NGHỆ".
+  Viết tắt "VN", không viết "VIỆT NAM" ở dòng này (quy tắc nội bộ VHL). **Ngoại lệ:** khi tên có chữ "ĐẢNG BỘ" (hoặc "ĐẢNG UỶ") đứng trước, tức văn bản của chi bộ/đảng uỷ, thì **không viết tắt**: "ĐẢNG BỘ VIỆN HÀN LÂM" / "KHOA HỌC VÀ CÔNG NGHỆ VIỆT NAM". Không ngắt thành "VIỆN HÀN LÂM KHOA HỌC / VÀ CÔNG NGHỆ VIỆT NAM". Tên đơn vị ban hành quá dài thì ngắt ở chỗ hợp nghĩa, ví dụ "NHÀ XUẤT BẢN KHOA HỌC / TỰ NHIÊN VÀ CÔNG NGHỆ".
 - Văn bản của chi bộ trong VHL (ví dụ báo cáo của Chi bộ NXB gửi Đảng uỷ Viện Hàn lâm):
   ```
   ĐẢNG BỘ VIỆN HÀN LÂM                     ĐẢNG CỘNG SẢN VIỆT NAM
-  KHOA HỌC VÀ CÔNG NGHỆ VN
+  KHOA HỌC VÀ CÔNG NGHỆ VIỆT NAM
   CHI BỘ NHÀ XUẤT BẢN KHOA HỌC   (đậm)
   TỰ NHIÊN VÀ CÔNG NGHỆ          (đậm)
                *
