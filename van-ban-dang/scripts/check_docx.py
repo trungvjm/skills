@@ -12,6 +12,29 @@ errors, warns = [], []
 def E(m): errors.append(m)
 def W(m): warns.append(m)
 
+STOP = {'của', 'và', 'về', 'theo', 'tại', 'cho', 'các', 'những', 'là', 'trong', 'với'}
+def find_abbrevs(text):
+    """Tìm các cặp 'Cụm từ đầy đủ (VIẾT TẮT)'. Khớp cụm từ bằng chữ cái đầu của các từ đứng trước."""
+    out = []
+    for m in re.finditer(r'\(([A-ZĐ][A-Za-zĐđ&\-]{1,14}|[A-ZĐ][\w&\- ]{2,20})\)', text):
+        abbr = m.group(1).strip()
+        words = text[max(0, m.start() - 200):m.start()].split()
+        initials = re.sub(r'[^A-ZĐ]', '', abbr.upper().replace('&', ''))
+        best = None
+        for k in range(2, min(14, len(words)) + 1):
+            cand = words[-k:]
+            ini = ''.join(w[0].upper() for w in cand if w and w[0].isalpha() and w.lower() not in STOP)
+            if ini.replace('Đ', 'D') == initials.replace('Đ', 'D'):
+                best = ' '.join(cand); break
+        if best is None and not abbr.isupper():
+            for k in range(2, min(12, len(words)) + 1):
+                if words[-k].lower() == abbr.split()[0].lower():
+                    best = ' '.join(words[-k:]); break
+        if best and len(best) > len(abbr) + 3:
+            best = best.strip('“”"\'(,;:')
+            out.append((best, abbr, m.end()))
+    return out
+
 def main(path, meta):
     mode = meta.get('mode', 'dang')
     d = Document(path)
@@ -74,6 +97,16 @@ def main(path, meta):
     for pat, msg in [(r'@@\w+@@', 'còn marker @@...@@'), (r'\[Nguồn:', 'còn thẻ [Nguồn: ...]'), (r'sources/', 'còn đường dẫn sources/'),
                      (r'TODO|CHƯA XÁC MINH', 'còn TODO/CHƯA XÁC MINH'), (r'\*\*|##', 'còn ký hiệu Markdown')]:
         if re.search(pat, text): E('Bản phát hành ' + msg)
+    # 4b. viết tắt thống nhất: đã định nghĩa "Cụm từ đầy đủ (VT)" thì phần sau chỉ dùng VT
+    body_txt = '\n'.join(p.text for p in d.paragraphs)
+    for tb in d.tables[1:]:
+        for row in tb.rows:
+            for c in row.cells: body_txt += '\n' + c.text
+    for full, abbr, pos in find_abbrevs(body_txt):
+        later = body_txt[pos:]
+        n = len(re.findall(re.escape(full) + r'(?!\s*\()', later))
+        if n:
+            E(f'Viết tắt chưa thống nhất: đã quy ước "{full}" là "{abbr}" nhưng phần sau còn {n} lần viết đầy đủ')
     n_blank = len(re.findall(r'\[\.\.\.%?\]', text))
     if n_blank: W(f'Còn {n_blank} ô [...] chưa điền')
     # 5. nơi nhận và khối ký

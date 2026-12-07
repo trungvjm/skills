@@ -73,6 +73,17 @@ Thông số chi tiết: `references/hd05-vptw-2026.md` (Đảng) và `references
 - Đề ký dùng `TM.`, `KT.`, `TL.`, `TUQ.`; chức vụ in đậm.
 - "Nơi nhận:" cỡ 12 nghiêng đậm; danh sách cỡ 11.
 
+## 3b. Quy tắc viết tắt thống nhất (bắt buộc)
+
+- Cụm từ cần viết tắt: lần xuất hiện đầu tiên viết đầy đủ, ngay sau là chữ viết tắt trong ngoặc đơn, ví dụ "Nhà xuất bản Khoa học tự nhiên và Công nghệ (NXB KHTN&CN)".
+- Từ đó đến hết văn bản (kể cả phụ lục, bảng biểu) **chỉ dùng chữ viết tắt**, không quay lại viết đầy đủ.
+- Không quy ước hai chữ viết tắt cho cùng một cụm từ, và không dùng chữ viết tắt trước khi quy ước.
+- Ngoại lệ được phép viết đầy đủ:
+  - Phần đầu văn bản (tên cơ quan, Kính gửi, Nơi nhận) và đề ký.
+  - Trích dẫn nguyên văn tên văn bản khác.
+- Chữ viết tắt thông dụng đã có trong Hướng dẫn 05-HD/VPTW (NQ, BC, QĐ…) không cần quy ước lại.
+- Khi soạn: lập danh sách viết tắt ngay từ đầu và thay toàn văn trước khi dựng file. `check_docx.py` báo lỗi khi một cụm từ đã quy ước còn xuất hiện ở dạng đầy đủ.
+
 ## 4. Checklist trước khi giao
 
 - [ ] Đúng chế độ (Đảng hoặc NĐ 30) theo người ký.
@@ -80,6 +91,7 @@ Thông số chi tiết: `references/hd05-vptw-2026.md` (Đảng) và `references
 - [ ] Phông Times New Roman, màu đen, không còn phông theme hay chữ màu.
 - [ ] Cỡ chữ và kiểu chữ của từng thành phần đúng bảng tham chiếu.
 - [ ] Số ký hiệu đúng mẫu của chế độ đã chọn. Ngày dưới 10 và tháng dưới 3 có số 0 phía trước.
+- [ ] Viết tắt thống nhất: cụm từ đã quy ước viết tắt thì phần sau chỉ dùng chữ viết tắt.
 - [ ] Không còn ghi chú soạn thảo, thẻ nguồn hay chữ "TODO" trong bản phát hành.
 - [ ] Số trang ở giữa phía trên, ẩn ở trang 1.
 - [ ] Phụ lục (nếu có): "Phụ lục" và số thứ tự trên một dòng riêng; tiêu đề phụ lục; chỉ dẫn "Kèm theo … số …, ngày …".
@@ -92,7 +104,7 @@ Mọi văn bản dựng bằng skill này phải qua **hai vòng kiểm tra đ�
 ```bash
 python3 ~/.claude/skills/van-ban-dang/scripts/check_docx.py "Ten van ban.docx" meta.json
 ```
-- Script kiểm tra: khổ giấy và lề, phông, tiêu đề Đảng hoặc Quốc hiệu, dấu sao, dấu hai chấm sau "Số" (Đảng: không có; NĐ 30: có), quy tắc VHL ("VIỆN HÀN LÂM" một dòng riêng), số 0 trước ngày và tháng, dấu câu ở Nơi nhận, gạch chân "Nơi nhận", T/M – K/T – T/L, chức vụ không in đậm, học hàm học vị trước tên, ghi chú soạn thảo còn sót, khối ký đặt trước phụ lục, ngắt dòng ở trang 1 khi in.
+- Script kiểm tra: khổ giấy và lề, phông, tiêu đề Đảng hoặc Quốc hiệu, dấu sao, dấu hai chấm sau "Số" (Đảng: không có; NĐ 30: có), quy tắc VHL ("VIỆN HÀN LÂM" một dòng riêng), số 0 trước ngày và tháng, dấu câu ở Nơi nhận, gạch chân "Nơi nhận", T/M – K/T – T/L, chức vụ không in đậm, học hàm học vị trước tên, viết tắt chưa thống nhất, ghi chú soạn thảo còn sót, khối ký đặt trước phụ lục, ngắt dòng ở trang 1 khi in.
 - Exit code khác 0 nghĩa là còn lỗi: phải sửa, không được giao.
 - Cảnh báo (ô `[...]`, nghi ngắt dòng) phải xem và nêu rõ khi báo người dùng.
 
