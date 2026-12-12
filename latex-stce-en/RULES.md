@@ -199,6 +199,7 @@ Mỗi dòng định nghĩa một mã duy nhất theo dạng `STCE-EN-<NHÓM>-<S�
 | STCE-EN-REF-004 | MUST | Nhiều key cite có đúng một dấu cách sau dấu phẩy, không có khoảng trắng trước dấu phẩy; không áp {,} của số thập phân Việt vào cite. | Xác nhận khoảng trắng key cite chung | SRC |
 | STCE-EN-REF-005 | MUST | Mọi citation key có trong .bib, mọi label được phân giải sau compile ổn định. | §7.1; §8.1 | SRC, BUILD |
 | STCE-EN-REF-006 | MUST | File .bib nằm trong Bib, tên trùng id, bibliography trỏ đúng file. | §7.2 | SRC, BUILD |
+| STCE-EN-REF-007 | MUST | Khi chuẩn bị .bib, chạy skill check-ref cho toàn bộ tài liệu (Google Scholar, Crossref cho bài có DOI, DOI resolver/trang chính thức cho tài liệu xám). Ghi báo cáo Bib/<id>.md: một danh sách theo đúng thứ tự [1], [2], …, mỗi mục có trạng thái, trường đã kiểm và nguồn. Không thêm DOI, bổ sung tác giả hay sửa năm/trang/tên tạp chí trong .bib khi người dùng chưa duyệt báo cáo. | Người dùng chốt 9/12/2026 (bài 3762, VOL21N1) | MANUAL, DIFF |
 
 ## QA — Kiểm chứng và bàn giao
 
@@ -241,7 +242,7 @@ Mỗi dòng định nghĩa một mã duy nhất theo dạng `STCE-EN-<NHÓM>-<S�
 | Equation comments (tùy chọn) | EQ-010 |
 | Multiple expressions | EQ-006 |
 | Figures/tables | FIG-001–016; TAB-001–022 |
-| Citations/references | REF-001–006 |
+| Citations/references | REF-001–007 |
 | Compilation | QA-003–004 |
 | AGY cross-check | QA-005 |
 | Warnings | QA-006 |

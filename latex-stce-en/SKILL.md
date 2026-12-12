@@ -473,6 +473,7 @@ Dòng cuối & giá trị & giá trị & giá trị & giá trị & giá trị & 
 ```
 - File `.bib` đặt trong thư mục `Bib/`
 - Tên file `.bib` trùng với mã bài `\id`
+- **Kiểm chứng tài liệu bằng check-ref** (`STCE-EN-REF-007`): khi chuẩn bị `.bib`, gọi skill `check-ref` cho toàn bộ tài liệu (Google Scholar; Crossref cho bài có DOI; DOI resolver hoặc trang chính thức cho báo cáo/trang web). Ghi kết quả vào `Bib/XXXX.md` theo đúng thứ tự [1], [2], …. Chỉ thêm DOI, bổ sung tác giả thay cho `others` hoặc sửa năm/trang/tên tạp chí sau khi người dùng duyệt báo cáo.
 
 ---
 
@@ -505,6 +506,7 @@ Do not report the file as complete until every applicable rule in RULES.md has r
 - [ ] **Multiple expressions in one equation**: separate same-line expressions with `;\quad`; do not replace it with a comma unless the comma is an internal separator for a vector or cases environment.
 - [ ] **Figures/tables** (`STCE-EN-FIG-001–015`, `STCE-EN-TAB-001–021`): no figure splits a paragraph on the PDF; no large blank space left at page bottoms (move floats within their section or switch tables to xltabular); every figure/table sits inside the section that cites it; every image exists, opens and renders; references resolve; subcaptions start uppercase but panel letters stay lowercase; captions have no final period. Tables use actual column counts, valid S cells and booktabs; multipage tables use xltabular with the required repeated header and page-specific footers.
 - [ ] **Citations/references**: every citation key exists in `.bib`, every label resolves, and no undefined citation/reference remains after recompilation.
+- [ ] **check-ref** (`STCE-EN-REF-007`): `Bib/XXXX.md` exists with one status line per reference [1]…[N]; no DOI/author/metadata change from it was applied to `.bib` without user approval.
 - [ ] **Compilation**: run the appropriate LaTeX/BibTeX cycle, then rerun LaTeX enough times to stabilize cross-references; confirm that the PDF is generated.
 - [ ] **AGY cross-check**: if AGY is available or requested, run it after normalization and reconcile warnings about content, citations, figures, tables, equations, and layout with the normalized file.
 - [ ] **Warnings**: review `overfull/underfull`, missing figure/font, hyperref, and BibTeX warnings; fix format issues or list remaining warnings in the final report.

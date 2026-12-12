@@ -5,11 +5,15 @@ description: Lấy dữ liệu từ OJS của VJST (vjs.ac.vn/jst, OJS 3.3) mà 
 
 # VJST OJS data
 
-Công cụ chỉ đọc. Mọi lệnh chạy qua lệnh `vjst-ojs` (trong `~/.local/bin`). Nếu shell không thấy lệnh này, gọi thẳng `~/.gemini/config/skills/vjst-ojs-data/run.sh`. Mỗi lần chạy, công cụ tự đăng nhập bằng tài khoản trong `~/.config/ojs/.env`. Không bao giờ in hay đọc nội dung file này ra hội thoại.
+Công cụ chỉ đọc. Mọi lệnh chạy qua lệnh `vjst-ojs`:
+- **Windows (PowerShell / CMD)**: gọi `vjst-ojs` (từ `%USERPROFILE%\.local\bin\vjst-ojs.cmd`) hoặc gọi thẳng `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\config\skills\vjst-ojs-data\run.ps1"`.
+- **macOS / Linux**: gọi `vjst-ojs` hoặc `~/.gemini/config/skills/vjst-ojs-data/run.sh`.
+
+Mỗi lần chạy, công cụ tự đăng nhập bằng tài khoản trong `~/.config/ojs/.env` (trên Windows là `%USERPROFILE%\.config\ojs\.env`). Không bao giờ in hay đọc nội dung file này ra hội thoại.
 
 ## Lệnh
 
-| Mục đích | Lệnh | Thời gian | File kết quả (trong `OJS_DOWNLOADS_DIR`, hiện là `VJST/05-OJS-data`) |
+| Mục đích | Lệnh | Thời gian | File kết quả (trong `OJS_DOWNLOADS_DIR`, mặc định `G:\My Drive\VJST\05-OJS-data`) |
 |---|---|---|---|
 | Báo cáo phản biện | `vjst-ojs reviews` | vài giây | `reviews-YYYYMMDD.csv` |
 | Danh sách mọi bài (qua API) | `vjst-ojs articles` | ~3 phút | `articles-api-YYYYMMDD.{json,csv}` |
@@ -35,6 +39,9 @@ Lệnh nào chạy lâu thì cho chạy nền và chờ thông báo hoàn tất.
 
 ## Lỗi thường gặp
 
-- `Login failed`: sai hoặc đã đổi mật khẩu. Bảo người dùng tự sửa bằng `open -e ~/.config/ojs/.env`. Claude không tự nhập mật khẩu.
+- `Login failed`: sai hoặc đã đổi mật khẩu. Bảo người dùng tự sửa:
+  - Windows: `notepad "$env:USERPROFILE\.config\ojs\.env"`
+  - macOS: `open -e ~/.config/ojs/.env`
+  Không tự nhập mật khẩu.
 - Không tìm thấy `ojs`: cài lại bằng `uv tool install ojs==0.11.3`.
-- Muốn đổi nơi lưu dữ liệu: sửa `OJS_DOWNLOADS_DIR` trong `~/.config/ojs/.env`.
+- Muốn đổi nơi lưu dữ liệu: sửa `OJS_DOWNLOADS_DIR` trong `.config/ojs/.env`.
