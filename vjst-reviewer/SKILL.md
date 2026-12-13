@@ -13,7 +13,7 @@ Kỹ năng này tự động hóa toàn bộ quy trình đọc và đánh giá b
 
 ## Dependencies
 - `academic-research-suite`: Bắt buộc sử dụng để thực hiện bước đánh giá bản thảo sau khi đã trích xuất dữ liệu.
-- `avoid-ai-writing`: Sử dụng để tinh chỉnh văn phong của báo cáo phản biện, loại bỏ các mẫu câu rập khuôn của AI.
+- `humanizer`: Sử dụng để tinh chỉnh văn phong của báo cáo phản biện, loại bỏ các mẫu câu rập khuôn của AI.
 - `references/leek-review-guidelines.md`: Nguyên tắc viết phản biện (theo https://github.com/jtleek/reviews). **Bắt buộc đọc** trước bước 4.
 - `references/review-template.md`: Mẫu cấu trúc báo cáo phản biện. **Bắt buộc dùng** cho file xuất ở bước 6.
 
@@ -50,7 +50,7 @@ Khi người dùng tải lên một bài báo PDF và nói: "Dùng vjst-reviewer
 - **Độ dài:** ngắn gọn, gạch đầu dòng, khoảng 1–2 trang mỗi ngôn ngữ.
 
 ### 5. Tinh chỉnh Văn phong (Humanize Review)
-- Trước khi xuất kết quả cuối cùng cho người dùng, **bắt buộc** phải chuyển toàn bộ nội dung bản nhận xét qua kỹ năng `avoid-ai-writing` (hoặc lệnh `/avoid-ai-writing`).
+- Trước khi xuất kết quả cuối cùng cho người dùng, **bắt buộc** phải chuyển toàn bộ nội dung bản nhận xét qua kỹ năng `humanizer` (hoặc lệnh `/humanizer`).
 - Đảm bảo văn phong tự nhiên, loại bỏ các từ ngữ sáo rỗng (clichés) của AI, mang lại cảm giác đây là một bản phản biện do con người viết.
 
 ### 6. Xuất Báo cáo Đa ngữ (Bilingual Artifact Export)
