@@ -12,7 +12,13 @@ Một bài báo gồm 4 phần: phương pháp, dữ liệu, kết quả, luận
 Mặc định coi tác giả là người làm khoa học nghiêm túc. Mọi nhận xét phải "show your work":
 chỉ rõ hình, bảng, đoạn, trang, dòng; dẫn tài liệu khi có thể.
 
-## Cấu trúc báo cáo: 3 phần
+## Áp dụng cho VJST (ưu tiên hơn cấu trúc A/B/C bên dưới)
+Báo cáo chính thức gửi tác giả không tách thành 3 phần. Nó gồm: đoạn tóm tắt → một câu dẫn
+nêu luôn quyết định (ví dụ "The manuscript is rejected for the following main reasons:") → các ý
+cần sửa đánh số, xếp từ nặng đến nhẹ, không tách Major/Minor. Khung chi tiết nằm trong
+`review-template.md`. Nội dung bên dưới vẫn dùng để lọc ý, chọn quyết định và giữ giọng văn.
+
+## Cấu trúc báo cáo: 3 phần (nguyên bản Leek)
 
 ### A. Comments to the authors
 - **Summary**: 1 đoạn, tự diễn đạt (động cơ, phương pháp, kết quả). KHÔNG chép lại abstract.
@@ -29,7 +35,7 @@ chỉ rõ hình, bảng, đoạn, trang, dòng; dẫn tài liệu khi có thể.
   Quá nhiều lỗi chính tả → minor issue; không đọc được → major issue.
 
 Phần gửi tác giả KHÔNG được chứa:
-- Khuyến nghị chấp nhận/từ chối.
+- Khuyến nghị chấp nhận/từ chối. (Riêng ở VJST, quyết định được nêu một lần trong câu dẫn vào danh sách các ý; không nhắc lại ở chỗ khác.)
 - Yêu cầu trích dẫn bài của chính phản biện viên.
 - Yêu cầu thí nghiệm/mô phỏng không cần thiết để chứng minh luận điểm chính.
 - Lời lẽ xúc phạm hoặc mỉa mai.
